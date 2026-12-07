@@ -43,3 +43,22 @@ def test_low_rank_aw_full_rank_is_exact():
     s = input_whitener(torch.randn(200, 10))
     a, d = low_rank_aw(w, 10, s)
     assert torch.allclose(a @ d, w, atol=1e-3)
+
+
+def test_shared_input_basis_full_rank_exact():
+    from compression.svd_initializer import shared_input_basis
+    ws = [torch.randn(10, 8, dtype=torch.float64) for _ in range(3)]
+    grams = [(lambda x: x.T @ x / 100)(torch.randn(100, 8, dtype=torch.float64)) for _ in range(3)]
+    for g in (None, grams):
+        b, cs = shared_input_basis(ws, 8, g)
+        for w, c in zip(ws, cs):
+            assert torch.allclose(c @ b, w, atol=1e-6)
+
+
+def test_fit_group_respects_budget():
+    from compression.factorize import METHODS, fit_group
+    ws = [torch.randn(24, 16) for _ in range(4)]
+    grams = [torch.eye(16) for _ in range(4)]
+    for m in METHODS:
+        _, params, _ = fit_group(m, ws, 0.5, grams)
+        assert params <= 0.5 * 4 * 24 * 16

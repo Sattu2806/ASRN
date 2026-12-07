@@ -1,0 +1,495 @@
+{
+  "config": {
+    "model": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "data": "/tmp/claude-0/s/281625351208/scratchpad/data/imagenette2-320",
+    "calib": 256,
+    "eval": 1000,
+    "budgets": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "methods": [
+      "independent",
+      "independent-aw",
+      "shared-out",
+      "shared-out-aw",
+      "shared-in",
+      "shared-in-aw"
+    ],
+    "bs": 64,
+    "results": "results/exp1_vit"
+  },
+  "baseline_top1": 0.7789999842643738,
+  "dense_params": 5308416,
+  "rows": [
+    {
+      "budget": 0.25,
+      "method": "independent",
+      "params": 1317888,
+      "ratio": 4.027972027972028,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 36,
+          "output_err": 0.6324739102087793
+        },
+        "proj": {
+          "rank": 24,
+          "output_err": 0.7151590722451169
+        },
+        "fc1": {
+          "rank": 38,
+          "output_err": 0.6177863109459363
+        },
+        "fc2": {
+          "rank": 38,
+          "output_err": 0.7268432350612003
+        }
+      }
+    },
+    {
+      "budget": 0.25,
+      "method": "independent-aw",
+      "params": 1317888,
+      "ratio": 4.027972027972028,
+      "top1": 0.024000000208616257,
+      "agreement": 0.023000000044703484,
+      "groups": {
+        "qkv": {
+          "rank": 36,
+          "output_err": 0.5132397812322879
+        },
+        "proj": {
+          "rank": 24,
+          "output_err": 0.5251339697346585
+        },
+        "fc1": {
+          "rank": 38,
+          "output_err": 0.5024250460485095
+        },
+        "fc2": {
+          "rank": 38,
+          "output_err": 0.5525182627735201
+        }
+      }
+    },
+    {
+      "budget": 0.25,
+      "method": "shared-out",
+      "params": 1325568,
+      "ratio": 4.004634994206257,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 115,
+          "output_err": 0.7041978722723529
+        },
+        "proj": {
+          "rank": 44,
+          "output_err": 0.7565681851738537
+        },
+        "fc1": {
+          "rank": 144,
+          "output_err": 0.6879118357947958
+        },
+        "fc2": {
+          "rank": 47,
+          "output_err": 0.7742038419400692
+        }
+      }
+    },
+    {
+      "budget": 0.25,
+      "method": "shared-out-aw",
+      "params": 1325568,
+      "ratio": 4.004634994206257,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 115,
+          "output_err": 0.6272694395253359
+        },
+        "proj": {
+          "rank": 44,
+          "output_err": 0.6737839695077681
+        },
+        "fc1": {
+          "rank": 144,
+          "output_err": 0.6119996367013946
+        },
+        "fc2": {
+          "rank": 47,
+          "output_err": 0.6688665383437638
+        }
+      }
+    },
+    {
+      "budget": 0.25,
+      "method": "shared-in",
+      "params": 1321152,
+      "ratio": 4.018020636535387,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 46,
+          "output_err": 0.665886705285336
+        },
+        "proj": {
+          "rank": 44,
+          "output_err": 0.7569219700098864
+        },
+        "fc1": {
+          "rank": 47,
+          "output_err": 0.663802857125676
+        },
+        "fc2": {
+          "rank": 144,
+          "output_err": 0.729813797068709
+        }
+      }
+    },
+    {
+      "budget": 0.25,
+      "method": "shared-in-aw",
+      "params": 1321152,
+      "ratio": 4.018020636535387,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 46,
+          "output_err": 0.5499885812059567
+        },
+        "proj": {
+          "rank": 44,
+          "output_err": 0.5524906790239202
+        },
+        "fc1": {
+          "rank": 47,
+          "output_err": 0.5473484624434156
+        },
+        "fc2": {
+          "rank": 144,
+          "output_err": 0.5333484728980927
+        }
+      }
+    },
+    {
+      "budget": 0.5,
+      "method": "independent",
+      "params": 2635776,
+      "ratio": 2.013986013986014,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 72,
+          "output_err": 0.4556439318016243
+        },
+        "proj": {
+          "rank": 48,
+          "output_err": 0.5366462122836689
+        },
+        "fc1": {
+          "rank": 76,
+          "output_err": 0.45896200177433055
+        },
+        "fc2": {
+          "rank": 76,
+          "output_err": 0.5488950845889456
+        }
+      }
+    },
+    {
+      "budget": 0.5,
+      "method": "independent-aw",
+      "params": 2635776,
+      "ratio": 2.013986013986014,
+      "top1": 0.1509999930858612,
+      "agreement": 0.1379999965429306,
+      "groups": {
+        "qkv": {
+          "rank": 72,
+          "output_err": 0.34778910050326056
+        },
+        "proj": {
+          "rank": 48,
+          "output_err": 0.35757994477937877
+        },
+        "fc1": {
+          "rank": 76,
+          "output_err": 0.34178856422502113
+        },
+        "fc2": {
+          "rank": 76,
+          "output_err": 0.38988495049798305
+        }
+      }
+    },
+    {
+      "budget": 0.5,
+      "method": "shared-out",
+      "params": 2651136,
+      "ratio": 2.0023174971031286,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 230,
+          "output_err": 0.5300352956921891
+        },
+        "proj": {
+          "rank": 88,
+          "output_err": 0.581591779776434
+        },
+        "fc1": {
+          "rank": 288,
+          "output_err": 0.5187514108145583
+        },
+        "fc2": {
+          "rank": 94,
+          "output_err": 0.6085474949286566
+        }
+      }
+    },
+    {
+      "budget": 0.5,
+      "method": "shared-out-aw",
+      "params": 2651136,
+      "ratio": 2.0023174971031286,
+      "top1": 0.0,
+      "agreement": 0.0,
+      "groups": {
+        "qkv": {
+          "rank": 230,
+          "output_err": 0.45286187325501376
+        },
+        "proj": {
+          "rank": 88,
+          "output_err": 0.4880803317777364
+        },
+        "fc1": {
+          "rank": 288,
+          "output_err": 0.4451981172170027
+        },
+        "fc2": {
+          "rank": 94,
+          "output_err": 0.5063654467181626
+        }
+      }
+    },
+    {
+      "budget": 0.5,
+      "method": "shared-in",
+      "params": 2649408,
+      "ratio": 2.0036234509747084,
+      "top1": 0.003000000026077032,
+      "agreement": 0.0020000000949949026,
+      "groups": {
+        "qkv": {
+          "rank": 93,
+          "output_err": 0.4949359842920178
+        },
+        "proj": {
+          "rank": 88,
+          "output_err": 0.5718283972601924
+        },
+        "fc1": {
+          "rank": 94,
+          "output_err": 0.5029331448183348
+        },
+        "fc2": {
+          "rank": 288,
+          "output_err": 0.557482903245755
+        }
+      }
+    },
+    {
+      "budget": 0.5,
+      "method": "shared-in-aw",
+      "params": 2649408,
+      "ratio": 2.0036234509747084,
+      "top1": 0.019999999552965164,
+      "agreement": 0.024000000208616257,
+      "groups": {
+        "qkv": {
+          "rank": 93,
+          "output_err": 0.37873100934665277
+        },
+        "proj": {
+          "rank": 88,
+          "output_err": 0.3690033299332835
+        },
+        "fc1": {
+          "rank": 94,
+          "output_err": 0.3822497189242821
+        },
+        "fc2": {
+          "rank": 288,
+          "output_err": 0.37029489425447176
+        }
+      }
+    },
+    {
+      "budget": 0.75,
+      "method": "independent",
+      "params": 3976704,
+      "ratio": 1.3348783314020858,
+      "top1": 0.004999999888241291,
+      "agreement": 0.004999999888241291,
+      "groups": {
+        "qkv": {
+          "rank": 108,
+          "output_err": 0.3142427249131332
+        },
+        "proj": {
+          "rank": 72,
+          "output_err": 0.3830218641455692
+        },
+        "fc1": {
+          "rank": 115,
+          "output_err": 0.3176211751858536
+        },
+        "fc2": {
+          "rank": 115,
+          "output_err": 0.38799312876534037
+        }
+      }
+    },
+    {
+      "budget": 0.75,
+      "method": "independent-aw",
+      "params": 3976704,
+      "ratio": 1.3348783314020858,
+      "top1": 0.5249999761581421,
+      "agreement": 0.5260000228881836,
+      "groups": {
+        "qkv": {
+          "rank": 108,
+          "output_err": 0.2316181399274517
+        },
+        "proj": {
+          "rank": 72,
+          "output_err": 0.24280655794860595
+        },
+        "fc1": {
+          "rank": 115,
+          "output_err": 0.21787938541966456
+        },
+        "fc2": {
+          "rank": 115,
+          "output_err": 0.2578452393742328
+        }
+      }
+    },
+    {
+      "budget": 0.75,
+      "method": "shared-out",
+      "params": 3976704,
+      "ratio": 1.3348783314020858,
+      "top1": 0.0,
+      "agreement": 0.0010000000474974513,
+      "groups": {
+        "qkv": {
+          "rank": 345,
+          "output_err": 0.37660743915230954
+        },
+        "proj": {
+          "rank": 132,
+          "output_err": 0.39890852948043626
+        },
+        "fc1": {
+          "rank": 432,
+          "output_err": 0.3732902754406248
+        },
+        "fc2": {
+          "rank": 141,
+          "output_err": 0.4234204083805409
+        }
+      }
+    },
+    {
+      "budget": 0.75,
+      "method": "shared-out-aw",
+      "params": 3976704,
+      "ratio": 1.3348783314020858,
+      "top1": 0.04600000008940697,
+      "agreement": 0.04899999871850014,
+      "groups": {
+        "qkv": {
+          "rank": 345,
+          "output_err": 0.3132095607895634
+        },
+        "proj": {
+          "rank": 132,
+          "output_err": 0.3233368803149044
+        },
+        "fc1": {
+          "rank": 432,
+          "output_err": 0.3124492718378265
+        },
+        "fc2": {
+          "rank": 141,
+          "output_err": 0.335037711805289
+        }
+      }
+    },
+    {
+      "budget": 0.75,
+      "method": "shared-in",
+      "params": 3977664,
+      "ratio": 1.33455616160641,
+      "top1": 0.0020000000949949026,
+      "agreement": 0.003000000026077032,
+      "groups": {
+        "qkv": {
+          "rank": 140,
+          "output_err": 0.3293524954803863
+        },
+        "proj": {
+          "rank": 132,
+          "output_err": 0.391047732143617
+        },
+        "fc1": {
+          "rank": 141,
+          "output_err": 0.34001874810031946
+        },
+        "fc2": {
+          "rank": 432,
+          "output_err": 0.4002148259168095
+        }
+      }
+    },
+    {
+      "budget": 0.75,
+      "method": "shared-in-aw",
+      "params": 3977664,
+      "ratio": 1.33455616160641,
+      "top1": 0.5270000100135803,
+      "agreement": 0.5360000133514404,
+      "groups": {
+        "qkv": {
+          "rank": 140,
+          "output_err": 0.23211684393484275
+        },
+        "proj": {
+          "rank": 132,
+          "output_err": 0.23069743567566378
+        },
+        "fc1": {
+          "rank": 141,
+          "output_err": 0.23268887067939295
+        },
+        "fc2": {
+          "rank": 432,
+          "output_err": 0.24856504209744498
+        }
+      }
+    }
+  ]
+}
