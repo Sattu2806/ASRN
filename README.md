@@ -40,10 +40,11 @@ results/       experiment outputs
 pip install -r requirements.txt   # CPU torch: --index-url https://download.pytorch.org/whl/cpu
 python -m pytest -q tests
 python -m experiments.exp1_shared_basis          # writes results/exp1/results.{md,json}
-./get_data.sh                                    # Imagenette into ./data
+./get_data.sh                                    # all datasets into ./data (see below)
 python -m experiments.exp1_vit --data data/imagenette2-320   # writes results/exp1_vit/
 python -m experiments.exp2_codebooks --data data/imagenette2-320   # writes results/exp2_codebooks/
 python -m experiments.compare --data data/imagenette2-320          # original vs best variants, all val images
+python -m experiments.benchmark                                     # Step-1 benchmark (before retraining)
 python -m experiments.exp3_adaptive --data data/imagenette2-320    # writes results/exp3_adaptive/ (~1 h on CPU)
 ```
 
