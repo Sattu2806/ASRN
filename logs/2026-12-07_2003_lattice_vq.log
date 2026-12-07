@@ -1,3 +1,4 @@
 # command: python3 -m experiments.lattice_vq
 # started: 2026-12-07 20:03
 # commit: 3accb69
+original: V2 top1 0.6235 (n=2000); 5,308,416 weights
