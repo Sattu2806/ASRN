@@ -201,3 +201,39 @@ model: everything outside the block linears (embeddings, norms, biases, head) is
   17 points more accurate. Without retraining, factorisation (shared or not) is not competitive
   with quantization on this model. To be useful, ASRN must combine with quantization *and*
   recover accuracy through training (Step 5).
+
+## Retraining plan — Step 1: fair data and 1000-class evaluation
+
+- **Retraining data** (`data/prepared/distill`): 12,000 mini-ImageNet images, 120 per class over
+  100 classes. They are unlabeled, because the original model provides the targets. None are
+  Imagenette or evaluation images.
+- **Main test:** ImageNetV2 (10,000 new images, all 1000 classes). It catches a model that
+  improves on a few classes while getting worse on the rest.
+- **Also reported:** agreement and KL divergence with the original model on 2,000 held-out
+  images, plus Imagenette top-1 for continuity.
+- **Calibration activations now come from the retraining set**, not from Imagenette.
+- Commands: `./get_data.sh`, then `python -m experiments.benchmark`. The full table is in
+  `results/benchmark/results.md`.
+
+Before retraining (ImageNetV2 top-1, ±0.01):
+
+| variant | size | V2 top-1 | agrees with original | Imagenette top-1 |
+|---|---|---|---|---|
+| original fp32 | 22.9 MB | 0.628 | 100% | 0.791 |
+| int8 | 6.3 MB | 0.628 | 98.6% | 0.792 |
+| int4 | 3.6 MB | 0.584 | 77.4% | 0.758 |
+| int3 | 3.0 MB | 0.178 | 20.1% | 0.257 |
+| vector codebook ~3 bit | 2.9 MB | 0.458 | 55.6% | 0.608 |
+| per-layer low-rank 75% | 8.8 MB | 0.136 | 15.3% | 0.226 |
+| ASRN 2 shared bases 75% | 8.8 MB | 0.201 | 22.6% | 0.251 |
+
+**Important correction to Experiments 1–3:** the low-rank and ASRN results there were
+inflated. Their activations were calibrated on Imagenette *train* images, the same 10 classes
+they were then tested on. With calibration on unrelated images, ASRN-75 on Imagenette drops
+from 0.591 to 0.251, and per-layer low-rank from 0.516 to 0.226. Quantization barely moves
+(vector codebook: 0.617 to 0.608), because it depends far less on calibration data.
+The relative ranking still holds (ASRN beats per-layer low-rank, 0.201 vs 0.136 on V2), but
+factorisation is much more fragile than it looked, and further behind int4.
+
+Targets for Step 2 (retraining): at ~3.6 MB, beat **retrained** int4. At ~2.9 MB, beat retrained
+int3 and the vector codebook.
