@@ -9,3 +9,5 @@ asrn-full-c16-b4     12.18 MB  weight err mean 1.19e-01 max 1.32e-01  V2 top1 0.
 asrn-0.75-c16-b16    8.70 MB  weight err mean 5.60e-01 max 1.17e+00  V2 top1 0.1715 agree 0.1960 kl 3.095
 asrn-0.5-c16-b16     5.94 MB  weight err mean 7.32e-01 max 1.04e+00  V2 top1 0.0060 agree 0.0105 kl 6.323
 asrn-0.5-c6-b8       2.96 MB  weight err mean 7.33e-01 max 1.04e+00  V2 top1 0.0055 agree 0.0085 kl 6.298
+int4                 3.64 MB  weight err mean 1.15e-01 max 1.30e-01  V2 top1 0.5850 agree 0.7695 kl 0.271
+# finished: 2026-12-07 20:06 exit=0
