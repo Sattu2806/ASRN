@@ -62,3 +62,26 @@ def test_fit_group_respects_budget():
     for m in METHODS:
         _, params, _ = fit_group(m, ws, 0.5, grams)
         assert params <= 0.5 * 4 * 24 * 16
+
+
+def test_rtn_8bit_close_and_bits():
+    from compression.quantization import rtn
+    m = torch.randn(8, 128)
+    q, bits = rtn(m, 8)
+    assert (q - m).abs().max() < 0.05 and bits == 8 * 128 * 8 + 8 * 2 * 16
+
+
+def test_codebook_exact_when_enough_entries():
+    from compression.codebook import quantize_group
+    m = torch.tensor([[1., -1., 2., -2.], [3., 3., -3., -3.]])
+    (q,), _ = quantize_group([m], [torch.ones(4)], bits=3, dim=1)
+    assert torch.allclose(q, m, atol=1e-4)
+
+
+def test_vector_codebook_beats_or_matches_scalar_at_same_bits_on_correlated_pairs():
+    from compression.codebook import quantize_group
+    x = torch.randn(256, 64)
+    m = torch.stack([x, x + 0.05 * torch.randn_like(x)], -1).reshape(256, 128)  # adjacent pairs correlated
+    (s,), _ = quantize_group([m], [torch.ones(128)], bits=2, dim=1)
+    (v,), _ = quantize_group([m], [torch.ones(128)], bits=4, dim=2)  # same 2 bits/weight
+    assert (v - m).norm() < (s - m).norm()
