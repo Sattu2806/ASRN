@@ -32,7 +32,7 @@ def lattice_all(orig, names, lat, step, grams, aw):
         colw = grams[n].diagonal().double() if aw else None
         deq, coords, nscales = quantize(orig[n].double(), lat, step, colw=colw)
         w_hat[n] = deq.float()
-        for k, v in coding_costs(coords, d).items():
+        for k, v in coding_costs(coords, d, lat).items():
             tot[k] += v + nscales * 16
     return w_hat, tot
 
