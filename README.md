@@ -43,6 +43,7 @@ python -m experiments.exp1_shared_basis          # writes results/exp1/results.{
 ./get_data.sh                                    # Imagenette into ./data
 python -m experiments.exp1_vit --data data/imagenette2-320   # writes results/exp1_vit/
 python -m experiments.exp2_codebooks --data data/imagenette2-320   # writes results/exp2_codebooks/
+python -m experiments.compare --data data/imagenette2-320          # original vs best variants, all val images
 python -m experiments.exp3_adaptive --data data/imagenette2-320    # writes results/exp3_adaptive/ (~1 h on CPU)
 ```
 
@@ -178,3 +179,24 @@ Findings:
 6. Conclusion: adaptive, activation-aware sharing is a real but modest effect, worth a few points
    at 75% with no training. The next step is to make the objective end-to-end, by distilling
    against the original model, to see whether the per-layer gains turn into accuracy gains.
+
+## Original vs compressed — head-to-head (all 3925 val images)
+
+`experiments/compare.py`; full table in `results/compare/results.md`. Sizes cover the whole
+model: everything outside the block linears (embeddings, norms, biases, head) is kept at fp16.
+
+| variant | size | top-1 (95% CI) | agrees with original |
+|---|---|---|---|
+| original fp32 | 22.9 MB | 0.791 ± 0.013 | 100% |
+| int8 | 6.3 MB | 0.792 ± 0.013 | 99.5% |
+| int4 | 3.6 MB | 0.758 ± 0.013 | 85.2% |
+| vector codebook ~3 bit | 2.9 MB | 0.617 ± 0.015 | 66.8% |
+| per-layer low-rank 75% | 8.8 MB | 0.516 ± 0.016 | 51.8% |
+| ASRN 2 shared bases 75% | 8.8 MB | 0.591 ± 0.015 | 59.8% |
+
+- The ASRN win from Exp 3 holds on 4× more images: +7.5 points over per-layer low-rank at
+  the same size, which is well outside the confidence intervals.
+- But plain quantization is far ahead on size/accuracy. int4 is 2.4× smaller than ASRN-75 and
+  17 points more accurate. Without retraining, factorisation (shared or not) is not competitive
+  with quantization on this model. To be useful, ASRN must combine with quantization *and*
+  recover accuracy through training (Step 5).

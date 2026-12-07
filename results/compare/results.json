@@ -1,0 +1,84 @@
+{
+  "config": {
+    "model": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "data": "/tmp/claude-0/s/281625351208/scratchpad/data/imagenette2-320",
+    "calib": 256,
+    "eval": 100000,
+    "variants": [
+      "fp16",
+      "int8",
+      "int4",
+      "vq-3bit",
+      "lowrank-75",
+      "asrn-2basis-75"
+    ],
+    "bs": 64,
+    "results": "results/compare"
+  },
+  "n_eval": 3925,
+  "rows": [
+    {
+      "variant": "original-fp32",
+      "description": "Unmodified pretrained model (32-bit)",
+      "size_mb": 22.869664,
+      "top1": 0.7910827994346619,
+      "ci95": 0.012718453619093914,
+      "agreement": 1.0,
+      "eval_s": 42.85815715789795
+    },
+    {
+      "variant": "fp16",
+      "description": "Original weights stored at 16-bit (lossless reference size)",
+      "size_mb": 11.434832,
+      "top1": 0.7910827994346619,
+      "ci95": 0.012718453619093914,
+      "agreement": 1.0,
+      "eval_s": 45.182708740234375
+    },
+    {
+      "variant": "int8",
+      "description": "Exp 2: uniform 8-bit rounding",
+      "size_mb": 6.292304,
+      "top1": 0.7923566699028015,
+      "ci95": 0.012689823817796358,
+      "agreement": 0.9951592087745667,
+      "eval_s": 39.601693868637085
+    },
+    {
+      "variant": "int4",
+      "description": "Exp 2: uniform 4-bit rounding",
+      "size_mb": 3.638096,
+      "top1": 0.7577069997787476,
+      "ci95": 0.013404706959797915,
+      "agreement": 0.8522292971611023,
+      "eval_s": 41.344847440719604
+    },
+    {
+      "variant": "vq-3bit",
+      "description": "Exp 2: learned vector codebook, ~3 bits/weight",
+      "size_mb": 2.851152,
+      "top1": 0.6165605187416077,
+      "ci95": 0.015211516425369453,
+      "agreement": 0.6675159335136414,
+      "eval_s": 61.54410362243652
+    },
+    {
+      "variant": "lowrank-75",
+      "description": "Exp 1: per-layer activation-aware low-rank, 75% params, fp16",
+      "size_mb": 8.771408,
+      "top1": 0.5164331197738647,
+      "ci95": 0.01563405221756183,
+      "agreement": 0.5179618000984192,
+      "eval_s": 42.82266712188721
+    },
+    {
+      "variant": "asrn-2basis-75",
+      "description": "Exp 3: ASRN 2 shared bases (blocks 0-5, 6-11), 75% params, fp16",
+      "size_mb": 8.76296,
+      "top1": 0.5913375616073608,
+      "ci95": 0.015379291720862378,
+      "agreement": 0.5979617834091187,
+      "eval_s": 221.27863955497742
+    }
+  ]
+}
