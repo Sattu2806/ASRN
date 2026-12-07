@@ -16,7 +16,7 @@ experimental question.
 
 | # | Experiment | Status |
 |---|---|---|
-| 1 | Shared-basis engine | **done** (`experiments/exp1_shared_basis.py`) |
+| 1 | Shared-basis engine | **done** — synthetic (`exp1_shared_basis.py`) and pretrained ViT (`exp1_vit.py`) |
 | 2 | Learned codebooks for coefficients | todo |
 | 3 | Adaptive precision | todo |
 | 4 | Low-rank residual correction | todo |
@@ -27,8 +27,8 @@ experimental question.
 
 ```
 models/        shared_basis.py (SharedBasis, SharedBasisLinear)
-compression/   svd_initializer.py, budget.py, metrics.py
-experiments/   synthetic.py, exp1_shared_basis.py
+compression/   svd_initializer.py, factorize.py, budget.py, metrics.py
+experiments/   synthetic.py, exp1_shared_basis.py, vit_data.py, exp1_vit.py
 training/ runtime/ configs/   (later experiments)
 tests/         pytest suite
 results/       experiment outputs
@@ -40,6 +40,8 @@ results/       experiment outputs
 pip install -r requirements.txt   # CPU torch: --index-url https://download.pytorch.org/whl/cpu
 python -m pytest -q tests
 python -m experiments.exp1_shared_basis          # writes results/exp1/results.{md,json}
+./get_data.sh                                    # Imagenette into ./data
+python -m experiments.exp1_vit --data data/imagenette2-320   # writes results/exp1_vit/
 ```
 
 ## Experiment 1 — results (synthetic weights)
@@ -61,3 +63,39 @@ Findings:
 3. Implication for Experiment 2 onward: try sharing an input-side basis (W_i ≈ C_i·B), and
    whitening per group, before adding codebooks. These numbers come from synthetic data. Validate on
    real pretrained weights (small ViT/Transformer) before drawing conclusions.
+
+## Experiment 1b — pretrained ViT-Tiny, no training
+
+Model: `vit_tiny_patch16_224.augreg_in21k_ft_in1k` (timm). Its 48 block linears
+(5.3M weights) are grouped by role across all 12 blocks: qkv, proj, fc1, fc2. Each group is
+compressed and written back into the model, with no fine-tuning. Calibration uses input Grams
+from 256 Imagenette train images. Evaluation uses 1000 held-out val images, with 1000-way top-1.
+The uncompressed model scores **0.779**. The full table is in `results/exp1_vit/results.md`.
+
+Methods: `independent` uses a per-layer SVD. `shared-out` uses W_i ≈ B·C_i, with the basis
+shared on the output side. `shared-in` uses W_i ≈ C_i·B, with the basis shared on the input side.
+The `-aw` variants are fitted to layer outputs using the calibration activations.
+
+Average layer-output error (lower is better), and top-1 with every group compressed:
+
+| budget | method | qkv | proj | fc1 | fc2 | top-1 |
+|---|---|---|---|---|---|---|
+| 50% | independent-aw | **0.348** | 0.358 | **0.342** | 0.390 | 0.151 |
+| 50% | shared-out-aw | 0.453 | 0.488 | 0.445 | 0.506 | 0.000 |
+| 50% | shared-in-aw | 0.379 | 0.369 | 0.382 | **0.370** | 0.020 |
+| 75% | independent-aw | 0.232 | 0.243 | **0.218** | 0.258 | 0.525 |
+| 75% | shared-in-aw | 0.232 | **0.231** | 0.233 | **0.249** | **0.527** |
+
+Findings:
+1. **Real ViT weights are close to full rank.** Even at 75% of the original size, plain SVD
+   (fitted to the weights alone) destroys the model: top-1 drops to 0.005. Activation-aware fitting
+   is essential, and with it the model keeps 0.53 top-1. Low-rank compression alone, without
+   fine-tuning, cannot reach the large size reductions ASRN is aiming for.
+2. **Output-side sharing (the original ASRN `B·C_i`) is the worst method here** at every budget.
+3. **Input-side sharing works better.** `shared-in-aw` ties per-layer SVD end-to-end at 75%.
+   It beats per-layer SVD for `fc2` at every budget, and for `proj` at 50% and 75%. It loses for
+   `qkv` and `fc1` at low budgets. So the gain from cross-layer sharing depends on the layer's
+   role, which suggests choosing the method per group.
+4. Next steps: choose the method and rank per group, add Experiment 4's low-rank residual
+   (W ≈ C_i·B + A_i·D_i), and add the sensitivity-based budget allocation from Experiment 3.
+   Short distillation (Experiment 5) will likely be needed to recover accuracy at budgets below 75%.

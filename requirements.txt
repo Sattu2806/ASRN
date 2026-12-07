@@ -1,2 +1,7 @@
+# CPU wheels: pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+# torch and torchvision must be a matching pair (e.g. torch 2.14 + torchvision 0.29), or timm fails to import.
 torch>=2.2
+torchvision
+timm
+pillow
 pytest
