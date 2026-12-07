@@ -3,3 +3,4 @@
 # commit: 3accb69
 original: V2 top1 0.6235 (n=2000); 5,308,416 weights
 vq-pairs: fixed 3.064 b/w, entropy-coded 2.947 b/w, out-err 0.1603, top1 0.4645
+z1-aw  target 2.5 b/w: step 0.872  order0 2.500  left-ctx 2.509  up-ctx 2.498  out-err 0.2188  top1 0.2670 agree 0.3090
