@@ -17,7 +17,7 @@ experimental question.
 | # | Experiment | Status |
 |---|---|---|
 | 1 | Shared-basis engine | **done** — synthetic (`exp1_shared_basis.py`) and pretrained ViT (`exp1_vit.py`) |
-| 2 | Learned codebooks for coefficients | todo |
+| 2 | Learned codebooks | **done** (`exp2_codebooks.py`) |
 | 3 | Adaptive precision | todo |
 | 4 | Low-rank residual correction | todo |
 | 5 | Teacher-guided training (distillation) | todo |
@@ -42,6 +42,7 @@ python -m pytest -q tests
 python -m experiments.exp1_shared_basis          # writes results/exp1/results.{md,json}
 ./get_data.sh                                    # Imagenette into ./data
 python -m experiments.exp1_vit --data data/imagenette2-320   # writes results/exp1_vit/
+python -m experiments.exp2_codebooks --data data/imagenette2-320   # writes results/exp2_codebooks/
 ```
 
 ## Experiment 1 — results (synthetic weights)
@@ -99,3 +100,39 @@ Findings:
 4. Next steps: choose the method and rank per group, add Experiment 4's low-rank residual
    (W ≈ C_i·B + A_i·D_i), and add the sensitivity-based budget allocation from Experiment 3.
    Short distillation (Experiment 5) will likely be needed to recover accuracy at budgets below 75%.
+
+## Experiment 2 — learned codebooks (pretrained ViT-Tiny, no training)
+
+Every grouped block linear is quantized and written back into the model. Size counts every
+stored bit: indices, fp16 scales and fp16 codebooks. The uncompressed model scores top-1 **0.779**
+with 10.6 MB of block weights at fp16. The full table is in `results/exp2_codebooks/results.md`.
+
+| method | bits/weight | size | top-1 |
+|---|---|---|---|
+| uniform 8-bit (`rtn-8`) | 8.25 | 5.47 MB | 0.781 |
+| uniform 4-bit (`rtn-4`) | 4.25 | 2.82 MB | **0.734** |
+| scalar codebook, 16 values (`km-4`) | 4.06 | 2.70 MB | 0.664 |
+| uniform 3-bit (`rtn-3`) | 3.25 | 2.16 MB | 0.264 |
+| scalar codebook, 8 values (`km-3`) | 3.06 | 2.03 MB | 0.441 |
+| **vector codebook, pairs, 64 entries (`vq-d2-6`)** | 3.06 | 2.03 MB | **0.623** |
+| vector codebook, pairs, 32 entries (`vq-d2-5`) | 2.56 | 1.70 MB | 0.240 |
+| vector codebook, quads, 256 entries (`vq-d4-8`) | 2.07 | 1.38 MB | 0.121 |
+| ASRN: shared basis (75%) + 4-bit codebooks | 3.06 | 2.03 MB | 0.012 |
+| ASRN: shared basis (100%) + 3-bit codebooks | 3.06 | 2.03 MB | 0.004 |
+
+Findings:
+1. **At about 3 bits per weight, learned vector codebooks win clearly.** Pairs of weights sharing one
+   6-bit index keep 62% top-1, compared with 44% for a scalar codebook and 26% for uniform rounding
+   at the same size. Vector quantization captures correlations between neighbouring weights.
+2. **At 4 bits, uniform rounding beats the scalar codebook** (73% vs 66%). Rounding uses a scale for
+   every 64 weights, while the codebook uses one per row, so finer scales matter more than learned
+   levels at this bit-width. This was not a fair test of codebooks. Adding group scales to the
+   codebook is a next step.
+3. **One codebook shared across all 12 layers costs little** (66.5% vs 66.4% at 4 bits, 38% vs 44% at
+   3 bits), so codebook storage can be shared almost for free.
+4. **Stacking the Step-1 shared basis with codebooks fails** (≈1% top-1). The errors compound: the
+   basis already loses about 25% of output fidelity, and quantizing small basis and coefficient
+   matrices adds more on top. With no training, the ASRN combination is worse than either part alone.
+5. Below about 2.5 bits per weight everything collapses without training. Reaching ASRN's targets
+   will therefore need quantization-aware fine-tuning or distillation (Step 5). That step is also
+   where the shared basis and the codebooks could be learned jointly instead of stacked after the fact.
