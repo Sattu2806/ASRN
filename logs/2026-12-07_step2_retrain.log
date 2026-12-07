@@ -1,0 +1,12 @@
+int4: 3.638 MB, before: V2 top1 0.5842
+  step 50/374 loss 0.1870 (200s)
+  step 100/374 loss 0.2053 (371s)
+  step 150/374 loss 0.1795 (542s)
+  step 200/374 loss 0.1670 (716s)
+  step 250/374 loss 0.1381 (885s)
+  step 300/374 loss 0.1425 (1042s)
+  step 350/374 loss 0.1390 (1189s)
+  step 374/374 loss 0.1245 (1258s)
+int4: 3.638 MB, after: V2 top1 0.5925 agree 0.7880 (30.4 min)
+int3: 2.975 MB, before: V2 top1 0.1781
+  step 50/374 loss 0.7705 (200s)

@@ -1,0 +1,3874 @@
+Log in
+Sign up for free
+
+This is a copy of a shared ChatGPT chat. It won't be added to memory.
+
+Report conversation
+Today 7:57 AM
+
+Yes! It is possible to build an extremely small image-generation model, even targeting a few megabytes. But there is an important distinction:
+
+A model that generates recognizable images from text prompts.
+
+A model that generates simple images, icons, pixel art, or specific visual styles.
+
+A model that generates high-quality, photorealistic images.
+
+The first two are realistic research and engineering projects at very small sizes. The third is significantly harder.
+
+The interesting part is that you don't necessarily need to train a traditional diffusion model from scratch.
+
+1. How small can an image-generation model be?
+
+Here are some approximate targets:
+
+Model size
+
+	
+
+What you could realistically target
+
+
+
+
+1–5 MB
+
+	
+
+Tiny, highly constrained image generation
+
+
+
+
+5–20 MB
+
+	
+
+Simple illustrations, icons, limited styles
+
+
+
+
+20–100 MB
+
+	
+
+More capable low-resolution generation
+
+
+
+
+100–500 MB
+
+	
+
+More ambitious compact image generation
+
+
+
+
+1 GB+
+
+	
+
+Greater potential for general-purpose generation
+
+These are engineering targets, not guaranteed quality benchmarks. Architecture, quantization, training data and resolution matter enormously.
+
+2. Three approaches worth exploring
+ 
+
+A. Tiny specialized generator
+
+Train a model specifically for pixel art, icons, emojis or game assets. Instead of learning the entire visual world, it learns a limited visual domain.
+
+Best for a few MB
+ 
+
+B. Tiny latent diffusion model
+
+Compress images into a small latent representation, then train a compact diffusion network to generate those representations.
+
+Interesting research project
+ 
+
+C. Distilled image generator
+
+Take a larger pretrained model, teach a smaller student model to imitate its outputs, and quantize the student weights.
+
+Potentially better quality
+3. What I would experiment with
+
+I'd try building something called NanoGen.
+
+The objective:
+
+Model size: under 10 MB.
+
+Input: text prompt.
+
+Output: 64×64 or 128×128 image.
+
+Inference: CPU-compatible.
+
+No internet required.
+
+Train on a carefully curated dataset.
+
+Quantized model weights.
+
+Possible architecture:
+
+text
+          Text Prompt
+               |
+        Tiny Text Encoder
+               |
+         Conditioning
+               |
+       Tiny Image Generator
+               |
+        Image Decoder
+               |
+          Generated Image
+
+One interesting direction is to use a compact text encoder or even a restricted vocabulary rather than trying to reproduce the full language understanding capabilities of large models.
+
+4. One important question
+
+What kind of achievement are you actually targeting?
+
+1. What should it generate?
+
+General images from text prompts (like Stable Diffusion)
+Art, illustrations and game assets
+Pixel art and icons
+Experimental research: smallest possible image generator
+
+2. Maximum model size
+
+1 MB
+5 MB
+10 MB
+20 MB
+50 MB
+
+3. Output resolution
+
+32 × 32
+64 × 64
+128 × 128
+256 × 256
+Build the model roadmap
+
+I think this could be a genuinely interesting AI engineering experiment: Can we build a useful text-to-image model smaller than a typical image file? That itself could make a great technical YouTube project.
+
+Yes. I found something important: NanoGen already exists, but it isn't actually a tiny image-generation model.
+
+There is a research framework called 
+NanoGen for training and evaluating diffusion models. 
+arXiv
++1
+
+However, there are already some projects much closer to what you want.
+
+Existing tiny image-generation models
+ 
+
+1. AuroraIMG-6M
+
+Very interesting
+
+6.82 million parameters
+
+64×64 image generation
+
+Text-conditioned
+
+Trained from scratch
+
+Model on Hugging Face  
+Hugging Face
+
+ 
+
+2. RUPASTRA-3M
+
+3.27 million parameters
+
+64×64 pixel art
+
+Text-to-image
+
+Approximately 13 MB repository
+
+Find model  
+Radar of models on Hugging Face
+
+ 
+
+3. TONER-1-V
+
+Approximately 103,536 parameters
+
+16×16 images
+
+Extremely constrained black-and-white generation
+
+Find model  
+Radar of models on Hugging Face
+
+My recommendation
+
+I wouldn't build another generic tiny pixel-art generator.
+
+I'd explore a more ambitious research question:
+
+Can we generate useful 256×256 images with a model under 10 MB?
+
+That's a much more interesting challenge.
+
+One thing to understand: parameter count and file size aren't the same. For example, 6.82 million parameters at 8-bit precision would require approximately 6.82 MB just for the weights, excluding other files and runtime components.
+
+I'd investigate:
+
+Knowledge distillation.
+
+Discrete latent representations.
+
+Extremely compact text encoders.
+
+Quantization-aware training.
+
+Single-step image generation.
+
+I have one question: Are you interested in making a model that can compete with small versions of Stable Diffusion, or are you more interested in pushing the limits of how small an actual text-to-image model can become?
+
+Those are two very different research directions.
+
+Here are the actual sizes based on the available model repositories:
+
+Model
+
+	
+
+Parameters
+
+	
+
+Download size
+
+	
+
+Output
+
+
+
+
+TONER-1-V
+
+	
+
+103K
+
+	
+
+~1 MB repository
+
+	
+
+16×16
+
+
+
+
+RUPASTRA-3M
+
+	
+
+3.27M
+
+	
+
+~13 MB repository
+
+	
+
+64×64
+
+
+
+
+AuroraIMG-6M
+
+	
+
+6.82M
+
+	
+
+~62.2 MB repository
+
+	
+
+64×64
+
+Sources: 
+HF//RADAR
++2
+
+Important differences
+
+TONER-1-V
+
+Smallest
+
+~1 MB repository
+
+ 
+
+Generates extremely basic monochrome doodles using predefined classes, not unrestricted text prompts.
+
+RUPASTRA-3M
+
+~13 MB repository
+
+ 
+
+Text-conditioned pixel art generation.
+
+AuroraIMG-6M
+
+~62.2 MB repository
+
+ 
+
+More general image generation, but still very low resolution and limited prompt understanding.
+
+My observation: RUPASTRA is particularly interesting because its entire repository is approximately 13 MB, while AuroraIMG has only 6.82 million parameters but a much larger repository due to additional files.
+
+I'd set a new benchmark:
+
+A text-to-image model under 5 MB that generates 128×128 images.
+
+That would be a worthwhile research project, especially if you can demonstrate that it works entirely offline on a normal CPU.
+
+Yes, but I want to distinguish between slightly realistic images and genuinely photorealistic images.
+
+If your target is a 5 MB model that generates something resembling a real photograph, this is an extremely ambitious research problem.
+
+What is possible under 5 MB?
+ 
+
+1. 5 MB — constrained realistic generation
+
+Possible target: recognizable landscapes, skies, buildings or objects, but limited variety and prompt understanding.
+
+ 
+
+2. 5 MB — general photorealism
+
+Not something I'd promise. Generating diverse realistic subjects from arbitrary text prompts is a much harder problem.
+
+Why is 5 MB so difficult?
+
+At 8-bit quantization:
+
+5 MB holds approximately 5 million parameters.
+
+10 MB holds approximately 10 million parameters.
+
+100 MB holds approximately 100 million parameters.
+
+For comparison, the recently published SnapGen uses approximately 379 million parameters for text-to-image generation and supports high-resolution output. 
+IEEE Xplore
++1
+
+Even its much smaller parameter count is around 76 times your 5 MB parameter budget.
+
+My proposed research direction
+
+I'd try something different from conventional diffusion:
+
+A 5 MB conditional image generator trained on a narrow but realistic visual domain.
+
+For example:
+
+Realistic landscapes.
+
+Realistic room interiors.
+
+Realistic food photography.
+
+Realistic objects on plain backgrounds.
+
+Use a compact generator, knowledge distillation, and aggressive quantization.
+
+One possible architecture:
+
+Text prompt / Small vocabulary encoder
+
+Compact latent generator
+
+Target: 3–4 MB
+
+Tiny image decoder
+
+Target: remaining weight budget
+
+64×64 or 128×128 realistic image
+
+The challenge is fitting the text encoder and decoder into the same 5 MB budget. We might need to eliminate the conventional text encoder entirely.
+
+One decision before we design it
+
+What level of realism are you aiming for?
+
+Image quality target
+
+A. Recognizable, slightly blurry photographs
+B. Realistic-looking 3D/rendered images
+C. Actual photorealistic images, even at low resolution
+
+Generation domain
+
+General-purpose text-to-image
+Landscapes and environments
+Objects and products
+People and portraits
+Explore the architecture
+
+I would rather build something genuinely novel than simply shrink an existing model and end up with poor-quality images.
+
+Worked for 1m 26s
+
+I think you're asking a much more interesting question than ordinary model quantization:
+
+Can we fundamentally change how neural networks represent knowledge so that they need far fewer bits and parameters, without losing the capabilities they have learned?
+
+My answer is yes, there are several promising directions. And I think combining some of them is a more interesting research project than simply converting FP16 weights to INT8.
+
+There is one fundamental distinction we need to establish first:
+
+Lossless compression: Recover every original parameter exactly.
+
+Functional compression: Change the parameter representation but preserve the model's behaviour.
+
+Architectural compression: Design a different network that learns the same capabilities with fewer independent parameters.
+
+The third approach is where I would spend most of our research effort.
+
+1. First, why do we need 64 bits?
+
+A small correction: modern AI models generally don't store inference weights as 64-bit floating-point numbers.
+
+Common representations include:
+
+Format
+
+	
+
+Bits per weight
+
+	
+
+Storage per 100M parameters
+
+
+
+
+FP64
+
+	
+
+64
+
+	
+
+800 MB
+
+
+
+
+FP32
+
+	
+
+32
+
+	
+
+400 MB
+
+
+
+
+FP16
+
+	
+
+16
+
+	
+
+200 MB
+
+
+
+
+BF16
+
+	
+
+16
+
+	
+
+200 MB
+
+
+
+
+INT8
+
+	
+
+8
+
+	
+
+100 MB
+
+
+
+
+INT4
+
+	
+
+4
+
+	
+
+50 MB
+
+
+
+
+INT2
+
+	
+
+2
+
+	
+
+25 MB
+
+
+
+
+Ternary, theoretical
+
+	
+
+1.585
+
+	
+
+19.8 MB
+
+Approximate decimal MB, excluding scaling factors, codebooks and metadata.
+
+The important observation is that we don't necessarily need the original numerical precision.
+
+Suppose a parameter originally has the value:
+
+𝑤
+=
+0.738291
+w=0.738291
+
+We might represent it as:
+
+𝑤
+^
+=
+0.74
+w
+^
+=0.74
+
+The numerical value changes, but the neural network may produce practically identical results.
+
+Why? Because a model's capabilities are distributed across many parameters. A tiny change in an individual weight often doesn't matter much.
+
+However, some weights and activation channels are much more important than others.
+
+This brings us to the first major opportunity.
+
+2. We should stop treating all parameters equally
+
+Consider a network with 100 million parameters.
+
+What if:
+
+90 million parameters can tolerate aggressive compression.
+
+9 million need moderate precision.
+
+1 million are particularly sensitive and need higher precision.
+
+Instead of applying the same quantization to every weight, we adapt precision according to importance.
+
+This idea already has research backing.
+
+AWQ (Activation-aware Weight Quantization) found that protecting just 1% of salient weights can substantially reduce quantization error. It uses activation information to identify important channels. 
+proceedings.mlsys.org
++1
+
+Proposed adaptive precision representation
+
+Bulk weights
+
+4-bit
+
+Important weights
+
+8-bit
+
+Critical outliers
+
+16-bit
+
+The precision allocation would be learned or selected using calibration data, rather than assigned arbitrarily.
+
+This is considerably more sensible than assuming every parameter deserves the same 8 bits.
+
+3. The really interesting idea: learned weight dictionaries
+
+This is one of the directions I would investigate seriously.
+
+Instead of storing every weight as an independent number, what if we stored a dictionary of reusable numerical patterns?
+
+Imagine a dictionary:
+
+𝐷
+=
+{
+𝑑
+0
+,
+𝑑
+1
+,
+…
+,
+𝑑
+15
+}
+D={d
+0
+	​
+
+,d
+1
+	​
+
+,…,d
+15
+	​
+
+}
+
+Every weight block is represented through references to patterns in that dictionary.
+
+Rather than storing 128 separate FP16 values, we could represent a group of 128 weights using 4-bit indices into a dictionary of 16 learned values.
+
+Traditional representation
+
+Each weight is stored independently.
+
+0.21
+
+-0.32
+
+0.74
+
+0.18
+
+-0.12
+
+0.51
+
+0.33
+
+-0.09
+
+Dictionary representation
+
+Store reusable learned values and their indices.
+
+D0
+
+D1
+
+D2
+
+D3
+
+D4
+
+D5
+
+D6
+
+D7
+
+Weights become references such as 0010, 0101, 0001, 0110, etc.
+
+This is called codebook or vector quantization, depending on how the values are grouped.
+
+There are several ways to improve it:
+
+A. Learned codebooks
+
+Instead of equally spaced quantization levels, learn the most useful values from the actual weight distribution.
+
+B. Shared codebooks
+
+Rather than having a separate dictionary for every layer, use dictionaries shared across several layers.
+
+C. Residual codebooks
+
+The first dictionary approximates a weight block. A second dictionary represents the remaining error.
+
+Mathematically:
+
+𝑊
+≈
+𝐷
+1
+[
+𝑖
+]
++
+𝐷
+2
+[
+𝑗
+]
+W≈D
+1
+	​
+
+[i]+D
+2
+	​
+
+[j]
+
+This gives us a higher-fidelity representation without storing every original floating-point value.
+
+The important research question is how much accuracy we can recover per additional bit.
+
+4. Can we make the neural network itself smaller?
+
+This is where I think we could explore genuinely interesting architectural changes.
+
+Idea A: Shared neural building blocks
+
+Currently, a conventional neural network may contain many layers, each with its own independent weight matrices.
+
+Imagine instead that multiple layers share a common set of learned weights.
+
+For example:
+
+𝑊
+1
+=
+𝐵
++
+Δ
+1
+W
+1
+	​
+
+=B+Δ
+1
+	​
+
+𝑊
+2
+=
+𝐵
++
+Δ
+2
+W
+2
+	​
+
+=B+Δ
+2
+	​
+
+𝑊
+3
+=
+𝐵
++
+Δ
+3
+W
+3
+	​
+
+=B+Δ
+3
+	​
+
+
+Where:
+
+𝐵
+B is a shared weight matrix.
+
+Δ
+𝑖
+Δ
+i
+	​
+
+ is a small correction specific to each layer.
+
+Instead of storing three complete matrices, we store one common matrix and three small corrections.
+
+We could go further and share multiple basis matrices:
+
+𝑊
+𝑖
+=
+∑
+𝑘
+=
+1
+𝐾
+𝛼
+𝑖
+𝑘
+𝐵
+𝑘
++
+𝑈
+𝑖
+𝑉
+𝑖
+W
+i
+	​
+
+=
+k=1
+∑
+K
+	​
+
+α
+ik
+	​
+
+B
+k
+	​
+
++U
+i
+	​
+
+V
+i
+	​
+
+
+This combines shared dictionaries with low-rank corrections.
+
+Why I like this idea: Different layers often learn related transformations. We should investigate how much of their information is genuinely unique and how much can be represented using reusable building blocks.
+
+The risk is that forcing too much sharing can make different layers incapable of learning the transformations they need.
+
+Idea B: Low-rank architecture
+
+This is another promising direction.
+
+A normal neural network layer can contain a large weight matrix:
+
+𝑊
+∈
+𝑅
+1024
+×
+1024
+W∈R
+1024×1024
+
+That means 1,048,576 parameters.
+
+But perhaps we can approximate it using two smaller matrices:
+
+𝑊
+≈
+𝐴
+𝐵
+W≈AB
+
+Where:
+
+𝐴
+∈
+𝑅
+1024
+×
+64
+A∈R
+1024×64
+𝐵
+∈
+𝑅
+64
+×
+1024
+B∈R
+64×1024
+
+Now we have:
+
+1024
+(
+64
+)
++
+64
+(
+1024
+)
+=
+131072
+1024(64)+64(1024)=131072
+
+That's an 87.5% reduction in parameters for that matrix.
+
+Parameter reduction example
+
+87.5%
+
+Reduction using rank-64 factorization of a 1024 × 1024 matrix.
+
+Original matrix
+
+1,048,576
+
+Factorized matrices
+
+131,072
+
+Of course, a lower-rank approximation can lose information. We would need to learn the rank for each layer rather than force rank 64 everywhere.
+
+There is existing research on low-rank factorization, including architectures such as Monarch and parameter-sharing approaches such as ALBERT. 
+Springer
++1
+
+Idea C: Train networks with ternary weights
+
+This is particularly interesting.
+
+Instead of representing weights with 8 bits, what if the network only used three possible values?
+
+𝑊
+∈
+{
+−
+1
+,
+0
+,
++
+1
+}
+W∈{−1,0,+1}
+
+This requires theoretically:
+
+log
+⁡
+2
+(
+3
+)
+≈
+1.585
+ bits
+log
+2
+	​
+
+(3)≈1.585 bits
+
+This is the idea behind 
+BitNet b1.58.
+
+The original research demonstrated competitive performance against full-precision Transformer baselines, beginning at the 3B parameter scale in its experiments. Crucially, it trains using this representation rather than simply converting a conventional model afterwards. 
+arXiv
++1
+
+Why is this interesting?
+
+Because instead of learning arbitrary floating-point values, we force the network to learn with a restricted numerical vocabulary.
+
+The network adapts its representations around the restriction.
+
+This is an important distinction: don't just compress a network after training. Teach the network to need less precision from the beginning.
+
+We should investigate whether a similar approach works for generative image models. BitNet's language-model results do not establish that it will work equally well for diffusion networks.
+
+5. There is an important development specifically for image generation
+
+I looked at recent research, and there is already promising evidence that we can aggressively reduce diffusion model precision without necessarily destroying image quality.
+
+Two papers are particularly relevant.
+
+ICLR 2025
+
+DGQ — Distribution-Aware Group Quantization
+
+Instead of quantizing all activations uniformly, it identifies unusual activation values and treats them differently. It also accounts for cross-attention patterns that affect text-image alignment.
+
+Read the research paper . 
+ICLR Proceedings
+
+ICCV 2025
+
+QuEST — Low-bit Diffusion Model Quantization
+
+This paper uses selective fine-tuning to make diffusion models more robust to aggressive quantization.
+
+An interesting result for Stable Diffusion 1.4:
+
+Configuration
+
+	
+
+Model size
+
+	
+
+CLIP score
+
+
+
+
+FP32 baseline
+
+	
+
+3,279.1 MB
+
+	
+
+31.50
+
+
+
+
+INT8 weights / INT8 activations
+
+	
+
+949 MB
+
+	
+
+31.47
+
+
+
+
+INT4 weights / INT8 activations
+
+	
+
+539.1 MB
+
+	
+
+31.50
+
+
+
+
+INT4 weights / INT4 activations
+
+	
+
+539.1 MB
+
+	
+
+28.85
+
+This is a particularly interesting result: INT4 weights with INT8 activations retained the reported CLIP score of the full-precision baseline in this experiment.
+
+Read QuEST paper . 
+Open Access CVF
+
+Notice something important: the weight precision and activation precision do not necessarily need to be identical.
+
+For image generation, I would investigate W4A8 before attempting W4A4.
+
+6. Another important opportunity: knowledge distillation
+
+There's one more problem we should solve.
+
+Even if we manage to compress an existing model, perhaps its architecture is fundamentally larger than necessary.
+
+What if we train a small model to imitate a large model?
+
+Large teacher model
+
+2 GB
+
+Provides outputs and intermediate learning signals
+
+Knowledge distillation
+
+Compressed student model
+
+50 MB
+
+Learns to reproduce the important behaviour of its teacher
+
+We can combine distillation with:
+
+Low-rank layers.
+
+Shared weight dictionaries.
+
+Ternary or 4-bit weight representations.
+
+Adaptive precision.
+
+Structured pruning.
+
+For diffusion models, another independent improvement is distilling the number of generation steps. Progressive distillation has demonstrated reduction to as few as four sampling steps on benchmark tasks with relatively little perceptual quality loss. This improves generation speed, although it does not directly shrink the model weights. 
+arXiv
+
+7. What I would actually propose building
+
+I would combine the most promising ideas into one experimental architecture.
+
+Let's call this a working research concept Adaptive Shared-Representation Network (ASRN). This is our proposed combination, not an established new architecture.
+
+ASRN
+
+A proposed architecture for compact neural networks
+
+1. Shared weight dictionaries
+
+Store reusable learned numerical patterns instead of independent full-precision values.
+
+2. Adaptive precision allocation
+
+Use 2–4 bits for ordinary parameters, with extra precision for important parameters.
+
+3. Low-rank residual layers
+
+Store only the layer-specific corrections that cannot be represented by shared dictionaries.
+
+4. Teacher-guided training
+
+Distil a larger model into the compressed architecture and fine-tune for its restricted representation.
+
+Compressed inference engine
+
+Reads packed weights without expanding the entire model into FP32 or FP16 memory.
+
+The most interesting part is that these techniques address different forms of redundancy.
+
+Technique
+
+	
+
+What it reduces
+
+
+
+
+Low-bit representation
+
+	
+
+Bits per parameter
+
+
+
+
+Shared dictionaries
+
+	
+
+Unique independent values
+
+
+
+
+Low-rank factorization
+
+	
+
+Number of parameters
+
+
+
+
+Layer sharing
+
+	
+
+Duplicate computations and parameters
+
+
+
+
+Distillation
+
+	
+
+Required model capacity
+
+
+
+
+Sparse representation
+
+	
+
+Unnecessary connections
+
+We should not assume all of these will work together automatically. Some combinations can increase computation or hurt accuracy.
+
+8. How I would research this experimentally
+
+I would not immediately attempt a 5 MB text-to-image model. That would make it very difficult to identify which innovation actually works.
+
+Instead, start with a controlled experiment.
+
+Recommended research sequence
+
+Experiment
+
+	
+
+Architecture
+
+
+
+
+Baseline
+
+	
+
+Normal FP16 network
+
+
+
+
+E1
+
+	
+
+INT8 and INT4 quantization
+
+
+
+
+E2
+
+	
+
+Mixed precision with important weights protected
+
+
+
+
+E3
+
+	
+
+Shared learned codebooks
+
+
+
+
+E4
+
+	
+
+Low-rank factorization
+
+
+
+
+E5
+
+	
+
+Ternary weights trained from scratch
+
+
+
+
+E6
+
+	
+
+Shared codebooks + low-rank residuals
+
+
+
+
+E7
+
+	
+
+Distilled model with combined compression
+
+For every experiment, measure:
+
+Model file size.
+
+Actual peak RAM during inference.
+
+Inference latency on CPU.
+
+Energy consumption, where measurable.
+
+Image quality and prompt alignment.
+
+Quality degradation against the original teacher.
+
+Most importantly, test whether the compressed model's runtime actually uses less RAM. A file can be tiny on disk but expand into much larger floating-point tensors during inference.
+
+9. My strongest recommendation
+
+I would prioritise three research hypotheses:
+
+First: Shared learned dictionaries. Can different layers reuse a small vocabulary of learned weight patterns?
+
+Second: Native low-bit training. Can we train an image generator that learns useful visual representations with ternary or 2–4-bit weights from the beginning?
+
+Third: Shared dictionaries plus low-rank residuals. Can we represent the common knowledge of multiple layers once, storing only their differences separately?
+
+I think the third is particularly interesting because it combines compression of the numerical representation with compression of the architecture itself.
+
+One limitation needs to remain clear: no technique can guarantee that an arbitrarily large model's exact function fits into an arbitrarily small number of bits. The research objective is to discover how much of its useful behaviour can be preserved with dramatically less information.
+
+The big idea: Instead of asking how to compress every parameter, let's ask why the network needs to store so many independent parameters in the first place.
+
+That is a more fundamental research direction, and it could apply to language models, image generators, audio models and other neural networks—not just our proposed tiny image generator.
+
+Worked for 35s
+
+A mixture of both. I want to be transparent about which ideas already exist in published research and which parts I proposed as a new combination.
+
+I did not invent INT4 quantization, ternary networks, low-rank factorization, weight sharing or knowledge distillation. These are established research directions.
+
+However, ASRN (Adaptive Shared-Representation Network) was a name and architecture concept I proposed in our discussion. It is not a published architecture that I know of, and I haven't established that its particular combination is novel.
+
+There is an important difference between inventing an individual technique and proposing a new combination of existing techniques.
+
+What belongs to existing research versus our proposal?
+
+Idea
+
+	
+
+Existing research
+
+	
+
+My contribution in our discussion
+
+
+
+
+Adaptive precision
+
+	
+
+AWQ, mixed-precision quantization
+
+	
+
+Combining adaptive precision with other compression methods
+
+
+
+
+Shared weight dictionaries
+
+	
+
+Deep Compression, additive quantization
+
+	
+
+Exploring dictionaries shared across layers
+
+
+
+
+Residual codebooks
+
+	
+
+Residual Vector Quantization, QINCo
+
+	
+
+Applying them to the proposed architecture
+
+
+
+
+Cross-layer sharing
+
+	
+
+ALBERT, Basis Sharing (ICLR 2025)
+
+	
+
+Exploring combinations with low-bit representations
+
+
+
+
+Low-rank factorization
+
+	
+
+SVD, LoRA, tensor decomposition
+
+	
+
+Combining shared bases and layer-specific corrections
+
+
+
+
+Ternary weights
+
+	
+
+BitNet b1.58
+
+	
+
+Exploring their application to image generators
+
+
+
+
+Distillation
+
+	
+
+Extensive existing research
+
+	
+
+Using it to train the combined compressed architecture
+
+Some particularly relevant papers:
+
+Deep Compression (2016)  — combines pruning, weight sharing, quantization and entropy coding. It demonstrated compressing AlexNet from 240 MB to 6.9 MB without accuracy loss on its benchmark. 
+hanlab.mit.edu
+
+Basis Sharing (ICLR 2025)  — remarkably close to our shared-basis idea. It represents different layers using shared basis vectors and layer-specific coefficients. 
+ICLR Proceedings
+
+SVDQuant (ICLR 2025)  — combines 4-bit diffusion weights with a high-precision low-rank correction branch. 
+hanlab.mit.edu
+
+BitNet b1.58  — trains language models with ternary weights. 
+Hugging Face
+
+So is there an opportunity for us?
+
+Yes, potentially. But I would change our research objective slightly.
+
+Rather than claiming we've invented ASRN, I'd investigate this:
+
+Can we develop a cross-layer shared-basis architecture for image generation that combines learned weight dictionaries, extremely low-bit coefficients and compact layer-specific residuals, trained end-to-end through teacher distillation?
+
+The potential research contribution would need to be the specific representation, optimization method or inference system—not simply combining techniques that already exist.
+
+I would start with a small diffusion Transformer and compare:
+
+Standard FP16 baseline.
+
+INT4 quantization.
+
+Basis Sharing.
+
+SVDQuant-style low-rank correction.
+
+Our combined implementation.
+
+Measure image quality, model size, peak RAM and CPU inference speed.
+
+My honest assessment: We have not yet discovered a demonstrably new compression algorithm. But we have identified a promising research direction with existing results to build upon. I would much rather establish a genuine improvement experimentally than give an existing technique a new name and call it an invention.
+
+Worked for 2m 1s
+Building ASRN: Research and implementation roadmap
+
+I would approach this as a serious experimental AI research project, with the eventual goal of publishing the architecture and releasing an implementation.
+
+But first, I want to make one important adjustment: ASRN should be a parameter representation and inference architecture, not merely a collection of compression techniques.
+
+We need to define exactly how a layer stores its knowledge, how it reconstructs that knowledge during computation, and how training learns to use this compressed representation.
+
+Our central research question:
+
+Can multiple neural network layers represent their learned transformations using a shared set of numerical building blocks, with only small, selectively precise corrections for each layer?
+
+Let's turn that into an implementable project.
+
+1. Define the actual ASRN architecture
+
+I propose making the first version consist of three mathematical components.
+
+Component A — Shared basis representation
+
+Suppose we have a neural network with 12 layers. Each layer has a weight matrix:
+
+𝑊
+1
+,
+𝑊
+2
+,
+…
+,
+𝑊
+12
+W
+1
+	​
+
+,W
+2
+	​
+
+,…,W
+12
+	​
+
+
+Ordinarily, all 12 matrices are stored independently.
+
+Instead, we create a shared basis matrix 
+𝐵
+B, and give every layer its own coefficient matrix 
+𝐶
+𝑖
+C
+i
+	​
+
+.
+
+𝑊
+𝑖
+≈
+𝐵
+𝐶
+𝑖
+W
+i
+	​
+
+≈BC
+i
+	​
+
+
+Where:
+
+𝐵
+B: shared learned building blocks.
+
+𝐶
+𝑖
+C
+i
+	​
+
+: layer-specific coefficients.
+
+𝑖
+i: layer number.
+
+For example:
+
+Shared basis matrix B
+
+Stored once and reused by several layers
+
+C1
+
+Layer 1
+
+C2
+
+Layer 2
+
+C3
+
+Layer 3
+
+Each layer has different coefficients but reuses the same basis.
+
+This is related to the already published Basis Sharing method at ICLR 2025. So we should use that as a baseline rather than claim this component as our invention. 
+ICLR Proceedings
++1
+
+Component B — Quantized coefficient representation
+
+Now we address storage.
+
+Instead of storing 
+𝐶
+𝑖
+C
+i
+	​
+
+ using FP16 values, we could represent blocks of its coefficients using learned codebooks.
+
+For example, divide the coefficient matrix into blocks of 16 values.
+
+Each block is represented by an index into a shared dictionary of learned 16-value patterns.
+
+𝐶
+^
+𝑖
+=
+𝑄
+(
+𝐶
+𝑖
+)
+C
+^
+i
+	​
+
+=Q(C
+i
+	​
+
+)
+
+Where 
+𝑄
+Q is our learned quantization operation.
+
+This means a large coefficient matrix might be stored using:
+
+A small codebook.
+
+Packed block indices.
+
+A small number of scaling values.
+
+The codebook should be trainable, not just a set of equally spaced numbers.
+
+Component C — Selective residual correction
+
+This is particularly important.
+
+A shared basis will not perfectly represent every layer. Some layers may require unique information.
+
+Rather than increasing the entire model's precision, we give those layers a small correction:
+
+𝑊
+𝑖
+≈
+𝐵
+𝑄
+(
+𝐶
+𝑖
+)
++
+𝐴
+𝑖
+𝐷
+𝑖
+W
+i
+	​
+
+≈BQ(C
+i
+	​
+
+)+A
+i
+	​
+
+D
+i
+	​
+
+
+Here:
+
+𝐵
+𝑄
+(
+𝐶
+𝑖
+)
+BQ(C
+i
+	​
+
+) represents the shared compressed knowledge.
+
+𝐴
+𝑖
+𝐷
+𝑖
+A
+i
+	​
+
+D
+i
+	​
+
+ represents the layer-specific correction.
+
+The rank of the correction is deliberately small.
+
+Crucially, not every layer needs this correction. We can allocate it only where the compression error is significant.
+
+Final proposed weight representation
+
+𝑊
+𝑖
+=
+𝐵
+𝑄
+(
+𝐶
+𝑖
+)
++
+𝐴
+𝑖
+𝐷
+𝑖
+W
+i
+	​
+
+=BQ(C
+i
+	​
+
+)+A
+i
+	​
+
+D
+i
+	​
+
+	​
+
+
+Shared basis
+
+B
+
+Compressed coefficients
+
+Q(Cᵢ)
+
+Small correction
+
+AᵢDᵢ
+
+This is the first mathematical version I would implement.
+
+It is a research hypothesis, not yet a validated improvement. Our potential contribution would lie in how we jointly learn the basis, quantize coefficients, allocate residuals and perform efficient inference.
+
+2. Build it in stages, not all at once
+
+I would split development into six experiments.
+
+Experiment 1: Build the shared-basis engine
+
+Start with ordinary PyTorch linear layers.
+
+Create 8–16 matrices of identical dimensions, then test whether they can share a common basis.
+
+Compare:
+
+Original matrices.
+
+Independently factorized matrices.
+
+Cross-layer shared-basis matrices.
+
+Measure reconstruction error, number of parameters and storage.
+
+Experiment 2: Add learned codebooks
+
+Implement blockwise vector quantization for the coefficient matrices.
+
+Test 2-bit, 3-bit, 4-bit and 8-bit index representations.
+
+Compare fixed quantization with learned codebooks.
+
+This experiment will tell us whether we can reduce the storage without destroying the useful information in the coefficients.
+
+Experiment 3: Add adaptive precision
+
+Determine which blocks need more precision.
+
+Important blocks receive more bits; insensitive blocks receive fewer.
+
+Use actual activation data to evaluate the compression error:
+
+𝐸
+𝑖
+=
+∥
+𝑋
+𝑖
+(
+𝑊
+𝑖
+−
+𝑊
+^
+𝑖
+)
+𝑇
+∥
+𝐹
+2
+E
+i
+	​
+
+=∥X
+i
+	​
+
+(W
+i
+	​
+
+−
+W
+^
+i
+	​
+
+)
+T
+∥
+F
+2
+	​
+
+
+This is better than evaluating weight differences alone because it measures the effect on the layer's outputs.
+
+Experiment 4: Add residual correction
+
+Add low-rank correction matrices to the layers that have the highest remaining errors.
+
+Test multiple ranks and residual precision levels.
+
+The goal is to find the best quality improvement per additional byte.
+
+Experiment 5: Teacher-guided training
+
+Load a pretrained teacher model.
+
+Convert its weights into the ASRN representation, then fine-tune the student to reproduce the teacher's outputs.
+
+For an image diffusion model, compare teacher and student predictions on the same noisy latent, timestep and conditioning input.
+
+This should recover some quality lost during compression.
+
+Experiment 6: Build the real inference engine
+
+Implement inference without expanding all compressed weights into FP16 or FP32 tensors.
+
+The runtime should read packed coefficients, use the shared basis and apply residual corrections during matrix multiplication.
+
+This is essential. Otherwise, the file may be small but actual RAM consumption could remain large.
+
+3. Which model should we use for our first experiment?
+
+I don't recommend starting with Stable Diffusion or a large text-to-image model immediately.
+
+That would introduce too many variables: VAE, text encoder, attention, diffusion scheduling, latent representations and large training requirements.
+
+Instead, I suggest two test environments.
+
+ 
+
+Test environment 1: Small Transformer
+
+Use a small pretrained ViT or Transformer with several same-shaped linear layers.
+
+Objective: establish that ASRN actually reduces parameter storage while preserving its original outputs.
+
+Start here
+ 
+
+Test environment 2: Image generation
+
+Move to a small Diffusion Transformer (DiT) trained on or distilled for an image dataset.
+
+Objective: determine whether ASRN preserves visual quality and prompt alignment.
+
+There is a reason for this sequence.
+
+Recent research titled Importance-Aware Low-Rank Distillation of Diffusion Transformers (September 2026) shows that DiT projection matrices can tolerate substantial rank reduction when compression is allocated intelligently and followed by distillation. The study reports near-full benchmark performance at 68% of the original parameter budget. This gives us a useful image-generation baseline to compare against. 
+arXiv
+
+It also tells us something important: we should investigate projection-level compression rather than simply deleting entire Transformer blocks.
+
+4. Technology stack
+
+We don't need complicated infrastructure initially.
+
+Area
+
+	
+
+Technology
+
+
+
+
+Core implementation
+
+	
+
+Python
+
+
+
+
+Neural networks
+
+	
+
+PyTorch
+
+
+
+
+Matrix operations
+
+	
+
+NumPy, PyTorch
+
+
+
+
+SVD initialization
+
+	
+
+torch.linalg.svd
+
+
+
+
+Quantization
+
+	
+
+Custom PyTorch implementation
+
+
+
+
+Training
+
+	
+
+PyTorch autograd
+
+
+
+
+Experiment tracking
+
+	
+
+Weights & Biases or TensorBoard
+
+
+
+
+Profiling
+
+	
+
+PyTorch Profiler, psutil
+
+
+
+
+CPU inference
+
+	
+
+C++ extension initially, optimized kernels later
+
+
+
+
+GPU inference
+
+	
+
+Triton/CUDA later
+
+One important distinction: PyTorch should initially be our research implementation, not necessarily our final deployment engine.
+
+We can validate the mathematical representation in PyTorch first. Then optimize the actual execution.
+
+5. The actual project structure
+
+I would create a repository like this:
+
+text
+ASRN/
+│
+├── configs/
+│   ├── baseline.yaml
+│   ├── shared_basis.yaml
+│   ├── quantization.yaml
+│   └── full_asrn.yaml
+│
+├── models/
+│   ├── shared_basis.py
+│   ├── codebook.py
+│   ├── quantization.py
+│   ├── residual.py
+│   └── asrn_layer.py
+│
+├── compression/
+│   ├── svd_initializer.py
+│   ├── sensitivity.py
+│   ├── bit_allocator.py
+│   └── compressor.py
+│
+├── training/
+│   ├── distillation.py
+│   ├── losses.py
+│   └── finetune.py
+│
+├── runtime/
+│   ├── packed_weights.py
+│   ├── decompressor.py
+│   └── inference.py
+│
+├── benchmarks/
+│   ├── memory.py
+│   ├── latency.py
+│   ├── quality.py
+│   └── compression.py
+│
+└── experiments/
+    ├── experiment_01.py
+    ├── experiment_02.py
+    └── experiment_03.py
+
+The asrn_layer.py should become the central component. We should eventually be able to replace a standard PyTorch linear layer with an ASRN layer without changing the rest of the model architecture.
+
+6. What should we measure?
+
+This is arguably the most important part of the project.
+
+A 50 MB model that requires 2 GB RAM during inference is not necessarily useful for our goal.
+
+We need to measure five things independently.
+
+Metric
+
+	
+
+What it tells us
+
+
+
+
+Checkpoint size
+
+	
+
+Actual compressed file size
+
+
+
+
+Peak RAM
+
+	
+
+Memory required during inference
+
+
+
+
+Inference latency
+
+	
+
+Whether compression makes execution slower
+
+
+
+
+Output error
+
+	
+
+Whether the compressed layer preserves behaviour
+
+
+
+
+Image quality
+
+	
+
+Whether the complete generator remains useful
+
+For image generation, we should additionally evaluate FID, CLIP alignment and human preference. No single metric is sufficient.
+
+Initial experimental targets
+
+These are proposed engineering goals, not predicted results.
+
+Target
+
+	
+
+Initial goal
+
+
+
+
+Weight-storage reduction
+
+	
+
+4×
+
+
+
+
+Peak RAM reduction
+
+	
+
+2×
+
+
+
+
+Quality degradation
+
+	
+
+As close to baseline as possible
+
+
+
+
+CPU inference
+
+	
+
+No full-model decompression
+
+
+
+
+Architecture
+
+	
+
+No hardware-specific modifications required
+
+We should only increase compression after we establish a reliable baseline.
+
+7. How the research itself could become novel
+
+I want to highlight an important opportunity.
+
+Our proposed representation currently looks like:
+
+𝑊
+𝑖
+=
+𝐵
+𝑄
+(
+𝐶
+𝑖
+)
++
+𝐴
+𝑖
+𝐷
+𝑖
+W
+i
+	​
+
+=BQ(C
+i
+	​
+
+)+A
+i
+	​
+
+D
+i
+	​
+
+
+But there are three separate research questions hidden inside it.
+
+Question 1: Can one shared basis represent multiple different layers efficiently?
+
+This is already studied by Basis Sharing. We should reproduce its results first.
+
+Question 2: Can the coefficient matrices be compressed using a shared, learned vector codebook without losing important information?
+
+This is where we can investigate quantization, adaptive codebook sizes and importance-aware block precision.
+
+Question 3: Can we automatically decide which layers need residual corrections, how large those corrections should be, and how many bits they receive?
+
+This could be a particularly interesting optimization problem.
+
+For each additional unit of storage, the optimizer should choose the representation that gives the largest expected reduction in task error.
+
+We could formulate the overall objective as:
+
+min
+⁡
+𝜃
+𝐿
+task
+(
+𝜃
+)
++
+𝜆
+𝑅
+(
+𝜃
+)
+θ
+min
+	​
+
+L
+task
+	​
+
+(θ)+λR(θ)
+
+Where:
+
+𝐿
+task
+L
+task
+	​
+
+ measures output or image-generation quality loss.
+
+𝑅
+(
+𝜃
+)
+R(θ) measures actual storage cost.
+
+𝜆
+λ controls the quality-versus-size trade-off.
+
+For the complete architecture, the storage budget should account for codebooks, packed indices, scaling factors and residual weights—not simply parameter count.
+
+This gives us a more rigorous optimization target than selecting a quantization level independently for every matrix.
+
+8. One engineering challenge we must not underestimate
+
+There is a difference between model compression and efficient inference.
+
+Suppose the compressed weights are 100 MB, but the runtime expands them into 600 MB of FP16 tensors.
+
+We have reduced disk storage but failed our memory objective.
+
+Our inference engine should compute:
+
+𝑌
+=
+𝑋
+𝐶
+𝑇
+𝐵
+𝑇
++
+𝑋
+𝐷
+𝑇
+𝐴
+𝑇
+Y=XC
+T
+B
+T
++XD
+T
+A
+T
+
+Rather than reconstructing the complete matrix:
+
+𝑊
+=
+𝐵
+𝑄
+(
+𝐶
+)
++
+𝐴
+𝐷
+W=BQ(C)+AD
+
+This lets us perform the computation through the compressed factors.
+
+We should eventually implement tiled codebook decoding and matrix multiplication, so the runtime never needs to hold the full reconstructed weights.
+
+However, this introduces a trade-off: multiple smaller matrix operations can be slower than one optimized dense matrix multiplication. We must benchmark both.
+
+9. The first concrete milestone
+
+I suggest we start with a small, independently testable implementation called ASRN-Core.
+
+First implementation target
+
+Its input:
+
+python
+layers = [
+    layer_1.weight,
+    layer_2.weight,
+    layer_3.weight,
+    layer_4.weight,
+]
+
+Its operations:
+
+text
+1. Group compatible matrices
+2. Calculate shared basis using SVD
+3. Extract layer-specific coefficients
+4. Train shared coefficient codebooks
+5. Quantize coefficient blocks
+6. Measure reconstruction error
+7. Add residual corrections where necessary
+8. Save compressed representation
+9. Reconstruct and compare outputs
+
+Its output:
+
+text
+ASRN model
+├── shared_basis.bin
+├── coefficient_indices.bin
+├── codebooks.bin
+├── residuals.bin
+└── model_config.json
+
+The first success criterion is simple:
+
+Can four independently trained linear layers retain nearly identical outputs while storing their weight information in a substantially smaller shared representation?
+
+Once this works, we move to a real image-generation model.
+
+10. What I would prioritize
+ASRN development priorities
+
+ASRN-Core
+
+Shared basis + SVD initialization + coefficient representation.
+
+ASRN-Quant
+
+Learned codebooks + variable precision.
+
+ASRN-Residual
+
+Sensitivity-guided low-rank correction.
+
+ASRN-Train
+
+End-to-end optimization and teacher distillation.
+
+ASRN-Runtime
+
+Packed model format and memory-efficient CPU inference.
+
+ASRN-Image
+
+Validate on a real image-generation model.
+
+One final reality check: I would not make 5 MB our first target. A 5 MB general-purpose photorealistic text-to-image pipeline is an extremely ambitious goal. First, we need to demonstrate that ASRN gives a meaningful advantage over existing compression methods at practical sizes.
+
+Our eventual research paper should compare against:
+
+FP16 and INT8 baselines.
+
+INT4 quantization.
+
+Independent low-rank compression.
+
+Published Basis Sharing.
+
+Existing diffusion compression techniques such as SVDtrunc. 
+ICLR Proceedings
++1
+
+My recommendation: Start with ASRN-Core, implementing the shared-basis representation and testing it on four or more compatible linear layers. Do not begin with the codebook, residuals and distillation simultaneously. We need to know whether the first architectural idea actually works before adding complexity.
+
+The first deliverable should be a working PyTorch implementation with reproducible compression, reconstruction-error and memory benchmarks. That gives us a scientific foundation rather than just an interesting architecture diagram.
+
+ASRN architecture sketch
+
+The drawing shows the complete proposed system: shared weight dictionaries, adaptive quantization, low-rank residuals, teacher-guided training, compressed inference, and the development roadmap.
+
+One important detail: This is our proposed architecture, not a validated implementation yet. The first thing to build is the ASRN Layer shown in section 2.
+
+No! You don't need a powerful laptop to start building ASRN. In fact, I would deliberately design the first version so that it works on an ordinary laptop.
+
+The important thing is to separate architecture research from large-model training.
+
+1. Hardware requirements by development stage
+
+Development stage
+
+	
+
+GPU required?
+
+	
+
+Suggested RAM
+
+
+
+
+ASRN-Core (shared basis)
+
+	
+
+No
+
+	
+
+8 GB
+
+
+
+
+Codebook quantization
+
+	
+
+No
+
+	
+
+8–16 GB
+
+
+
+
+Low-rank residuals
+
+	
+
+No
+
+	
+
+8–16 GB
+
+
+
+
+Adaptive precision
+
+	
+
+No
+
+	
+
+8–16 GB
+
+
+
+
+Small Transformer experiments
+
+	
+
+Optional
+
+	
+
+16 GB
+
+
+
+
+Image-model distillation
+
+	
+
+Recommended
+
+	
+
+16–32 GB
+
+
+
+
+Larger diffusion-model experiments
+
+	
+
+Yes, preferably
+
+	
+
+32 GB+
+
+These are approximate working recommendations, not minimum hardware guarantees.
+
+2. What can we build on a normal laptop?
+No dedicated GPU required
+
+We can implement almost all of our initial research locally:
+
+ASRN-Core development
+
+Python + PyTorch
+
+CPU
+
+Shared basis using SVD
+
+CPU
+
+Learned codebooks
+
+CPU
+
+Low-rank residual training
+
+CPU
+
+Compression and RAM benchmarks
+
+CPU
+
+We can use small synthetic networks and matrices initially. We don't need a GPU to validate whether our mathematical architecture works.
+
+3. When will we need a powerful GPU?
+
+When we reach teacher-guided training.
+
+For example, distilling a pretrained image-generation model into ASRN could require substantial GPU memory and computation.
+
+At that point, we can rent cloud GPUs rather than buy an expensive computer.
+
+Some reasonable targets:
+
+8 GB VRAM: small experiments and inference.
+
+12–16 GB VRAM: more comfortable small-model fine-tuning.
+
+24 GB VRAM: greater flexibility for diffusion research.
+
+Actual requirements depend on model size, batch size, resolution and training strategy.
+
+4. Tell me your laptop specifications
+
+Your laptop
+
+MacBook
+Windows laptop
+Linux laptop
+
+Processor
+
+RAM
+
+8 GB
+16 GB
+24 GB
+32 GB
+64 GB+
+
+GPU
+
+Check my hardware
+
+My preference is to spend as little as possible on hardware initially. Let's first prove that ASRN can compress a small neural network successfully. Then we can invest computing resources only when the research actually requires them.
+
+Actually, that's a very good setup for ASRN research. You don't need to buy another laptop or GPU. I'd use your Windows machine as the primary research workstation and your Mac as a secondary development and testing machine.
+
+1. How I'd use both laptops
+ 
+
+MacBook M1
+
+Secondary workstation
+
+8 GB unified memory
+
+Python and PyTorch experiments
+
+Small matrix and quantization tests
+
+CPU/MPS inference testing
+
+Documentation and development
+
+ 
+
+Windows laptop
+
+Primary research workstation
+
+32 GB system RAM
+
+16 GB GPU VRAM
+
+CUDA/GPU training, provided it has an NVIDIA GPU
+
+Knowledge distillation
+
+Image-generation experiments
+
+Performance benchmarking
+
+2. Which ASRN experiments can you run?
+
+Research component
+
+	
+
+Mac M1
+
+	
+
+Windows
+
+
+
+
+Shared basis / SVD
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+Learned codebooks
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+INT2/INT4 quantization
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+Low-rank residuals
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+Small Transformer training
+
+	
+
+Limited
+
+	
+
+Yes
+
+
+
+
+Image-model distillation
+
+	
+
+Limited
+
+	
+
+Small models
+
+
+
+
+Large diffusion-model training
+
+	
+
+No
+
+	
+
+Limited
+
+The Windows machine should be sufficient for our initial research, including meaningful experiments with small image-generation models. Larger teacher models may still require cloud GPUs.
+
+3. My proposed development workflow
+
+MacBook
+
+Develop, debug, test compressed inference
+
+GitHub repository — ASRN
+
+Shared source code and experiment configurations
+
+Windows GPU workstation
+
+Training, distillation, CUDA profiling and benchmarks
+
+I'd use Python, PyTorch and Git from day one. We can add Triton or custom CUDA kernels when our compressed inference implementation is ready.
+
+4. What I want to know before we start
+
+There is one important detail missing: the exact GPU model.
+
+Which GPU do you have in your Windows laptop?
+
+RTX 4080 16GB
+RTX 5080 16GB
+RTX 4090
+RTX 5070 Ti 16GB
+AMD GPU
+Something else
+Confirm GPU
+
+My recommendation: Let's begin ASRN-Core on your Windows machine. Our first objective should be to demonstrate that we can represent several neural network layers using shared learned building blocks, with measurable reductions in storage and RAM and minimal output error. That's the foundation everything else depends on.
+
+My Windows laptop GPU is RTX 5080. Plan the ASRN development environment and experiments for my two laptops.
+
+Worked for 1m 45s
+ASRN — Development plan for your two laptops
+
+Hardware is sufficient for Phase 1–3 GPU available for research
+
+Your RTX 5080 laptop gives us a good research workstation. I would use it for virtually all training and GPU experiments, and use the M1 MacBook to test whether our compressed model actually works on resource-constrained hardware.
+
+One useful detail: the RTX 5080 Laptop GPU has 16 GB GDDR7 memory according to NVIDIA. Its specified GPU power range is 80–150 W, depending on the laptop configuration, so actual performance will depend on your laptop's power and cooling limits. 
+NVIDIA
++1
+
+1. Hardware allocation
+ 
+
+MacBook M1 — 8 GB RAM
+
+Role: Low-resource validation machine.
+
+Run compressed ASRN inference.
+
+Test packed weight decoding.
+
+Measure CPU and MPS memory.
+
+Test model loading and portability.
+
+Run small numerical experiments.
+
+Keep batch sizes small because CPU and GPU share unified memory.
+
+ 
+
+Windows laptop — 32 GB RAM, RTX 5080 16 GB VRAM
+
+Role: Main research machine.
+
+Train shared bases and codebooks.
+
+Run SVD and low-rank experiments.
+
+Train and distil compact networks.
+
+Run small diffusion-model experiments.
+
+Benchmark GPU inference.
+
+Develop custom GPU kernels.
+
+We will maintain one codebase and two separate environments. The laptops will not pool their RAM or VRAM; they will perform independent tests on the same model checkpoints.
+
+2. Development environment
+
+My recommendation is Windows + WSL2 + Ubuntu 24.04 for the primary machine.
+
+Why? We want to work with standard Linux-based CUDA tooling, PyTorch, and eventually optimized GPU kernels. WSL2 provides CUDA GPU access while letting you keep Windows as your main operating system. 
+Ubuntu on WSL documentation
++1
+
+Windows research environment
+
+Windows 11
+
+Host OS
+
+WSL2 + Ubuntu 24.04
+
+NVIDIA CUDA + PyTorch
+
+ASRN research framework
+
+Shared basis · Codebooks · Quantization · Residuals
+
+Windows installation
+
+Open PowerShell as administrator:
+
+powershell
+wsl --install -d Ubuntu-24.04
+wsl --update
+
+Restart if prompted, open Ubuntu and create your Linux username.
+
+Install the latest NVIDIA Windows driver that supports WSL CUDA. Importantly, do not install a separate Linux display driver inside WSL; the Windows driver provides GPU access. 
+CUDA on WSL 12.8 documentation
++1
+
+Inside Ubuntu:
+
+bash
+sudo apt update
+
+sudo apt install -y \
+    git \
+    git-lfs \
+    build-essential \
+    python3 \
+    python3-venv \
+    python3-pip
+
+mkdir -p ~/projects/asrn
+cd ~/projects/asrn
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+
+Now install PyTorch using its official installation selector:
+
+PyTorch installation selector 
+
+Select Linux, Pip, Python and a CUDA build supporting CUDA 12.8 or newer. CUDA 12.8 introduced native Blackwell GPU support in PyTorch 2.7; newer compatible stable releases are also suitable. 
+PyTorch
++2
+
+For the initial research, we do not need to install the entire CUDA Toolkit separately. The PyTorch CUDA package is enough for ordinary PyTorch operations. We can add compiler tools when we start writing custom CUDA extensions.
+
+Install research dependencies:
+
+bash
+pip install \
+    numpy scipy pandas matplotlib \
+    scikit-learn \
+    tqdm pyyaml \
+    tensorboard \
+    psutil \
+    pytest ruff \
+    safetensors
+
+For now, I would avoid installing Triton and multiple experimental quantization libraries. We should first have a clean, reproducible PyTorch baseline.
+
+Mac installation
+
+On the M1 Mac:
+
+bash
+xcode-select --install
+
+mkdir -p ~/projects/asrn
+cd ~/projects/asrn
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+
+pip install torch torchvision torchaudio
+
+pip install numpy scipy pandas matplotlib \
+    tqdm pyyaml psutil pytest safetensors
+
+PyTorch supports Apple Silicon GPU acceleration through its MPS backend. The current documented requirements include Apple Silicon and macOS 14 or later. 
+PyTorch main documentation
++1
+
+We will use MPS where supported and CPU as a fallback.
+
+3. Set up the ASRN repository
+
+I recommend creating one GitHub repository and cloning it on both machines.
+
+asrn — Adaptive Shared-Representation Network
+
+text
+ASRN/
+│
+├── configs/
+│   ├── baseline.yaml
+│   └── asrn.yaml
+│
+├── src/
+│   └── asrn/
+│       ├── layers/
+│       │   ├── shared_basis.py
+│       │   ├── codebook.py
+│       │   ├── residual.py
+│       │   └── asrn_layer.py
+│       │
+│       ├── compression/
+│       │   ├── factorization.py
+│       │   ├── quantization.py
+│       │   ├── sensitivity.py
+│       │   └── bit_allocator.py
+│       │
+│       ├── training/
+│       │   └── distillation.py
+│       │
+│       └── runtime/
+│           ├── packed_weights.py
+│           └── inference.py
+│
+├── experiments/
+│   ├── 00_environment.py
+│   ├── 01_dense_baseline.py
+│   ├── 02_shared_basis.py
+│   ├── 03_codebook.py
+│   ├── 04_residuals.py
+│   ├── 05_adaptive_precision.py
+│   └── 06_distillation.py
+│
+├── tests/
+├── benchmarks/
+├── artifacts/
+├── pyproject.toml
+└── README.md
+
+Keep datasets, checkpoints and generated benchmark outputs out of ordinary Git commits. Share code and experiment configurations through Git; keep large artifacts on the respective machines or use deliberate artifact storage.
+
+One architectural detail is important from day one: we should group compatible weight matrices together. A single shared basis cannot automatically be applied to arbitrary Transformer matrices with different dimensions. Initially, we will experiment on matrices with identical shapes.
+
+4. The research experiments
+
+This is the most important part. I want us to prove each component independently before combining them.
+
+Phase 0 — Verify both development environments
+
+Run this on Windows:
+
+python
+import torch
+
+print("PyTorch:", torch.__version__)
+print("CUDA available:", torch.cuda.is_available())
+
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+    props = torch.cuda.get_device_properties(0)
+    print("VRAM:", round(props.total_memory / 1024**3, 2), "GB")
+
+    x = torch.randn(4096, 4096, device="cuda")
+    y = x @ x
+    torch.cuda.synchronize()
+    print("GPU computation successful:", y.shape)
+
+On Mac:
+
+python
+import torch
+
+print("PyTorch:", torch.__version__)
+print("MPS available:", torch.backends.mps.is_available())
+
+device = (
+    "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+
+x = torch.randn(1024, 1024, device=device)
+y = x @ x
+
+print("Device:", device)
+print("Test successful:", y.shape)
+
+Our first goal is to verify GPU acceleration and numerical consistency on both machines.
+
+Phase 1 — ASRN-Core
+Start here
+
+Build four to eight linear layers, each with a 1024 × 1024 weight matrix.
+
+First, store them normally.
+
+Then implement:
+
+𝑊
+𝑖
+≈
+𝐵
+𝐶
+𝑖
+W
+i
+	​
+
+≈BC
+i
+	​
+
+
+Compare the storage and reconstruction error of:
+
+Original FP16 matrices.
+
+Independent low-rank factorization.
+
+Shared-basis factorization.
+
+For a layer with 
+𝑊
+𝑖
+∈
+𝑅
+1024
+×
+1024
+W
+i
+	​
+
+∈R
+1024×1024
+, use:
+
+𝐵
+∈
+𝑅
+1024
+×
+𝑘
+B∈R
+1024×k
+𝐶
+𝑖
+∈
+𝑅
+𝑘
+×
+1024
+C
+i
+	​
+
+∈R
+k×1024
+
+Try multiple ranks, such as 32, 64, 128 and 256.
+
+An important rule: compare methods at the same storage budget, not simply the same rank.
+
+Deliverable: A notebook demonstrating whether sharing the basis actually saves more storage than independently factorizing each layer.
+
+Phase 2 — ASRN-Quant
+
+Now introduce learned codebooks.
+
+Test:
+
+Experiment
+
+	
+
+Coefficient precision
+
+
+
+
+A
+
+	
+
+8-bit
+
+
+
+
+B
+
+	
+
+4-bit
+
+
+
+
+C
+
+	
+
+3-bit
+
+
+
+
+D
+
+	
+
+2-bit
+
+Compare scalar quantization and blockwise vector quantization.
+
+Measure the actual compressed file size, including dictionaries, indices and scaling factors.
+
+Deliverable: A coefficient encoder and decoder that can save and reload compressed weights.
+
+Phase 3 — ASRN-Residual
+
+Now introduce:
+
+𝑊
+𝑖
+≈
+𝐵
+𝑄
+(
+𝐶
+𝑖
+)
++
+𝐴
+𝑖
+𝐷
+𝑖
+W
+i
+	​
+
+≈BQ(C
+i
+	​
+
+)+A
+i
+	​
+
+D
+i
+	​
+
+
+Try residual ranks 4, 8, 16 and 32.
+
+Compare:
+
+No residual.
+
+Residual on every layer.
+
+Residual only on sensitive layers.
+
+Different precision for different residuals.
+
+We should particularly investigate whether a small residual can recover quality lost by aggressive codebook quantization.
+
+Deliverable: A residual allocation algorithm that selects corrections according to quality improvement per additional byte.
+
+Phase 4 — Adaptive precision
+
+Now automatically allocate storage.
+
+For example:
+
+Illustrative allocation — not measured results
+
+Insensitive coefficient blocks
+
+2-bit
+
+Ordinary coefficient blocks
+
+4-bit
+
+Sensitive blocks
+
+8-bit
+
+Critical residuals
+
+16-bit
+
+The allocator should solve a constrained optimization problem:
+
+min
+⁡
+𝐿
+task
+subject to
+𝑆
+model
+≤
+𝑆
+budget
+minL
+task
+	​
+
+subject toS
+model
+	​
+
+≤S
+budget
+	​
+
+
+This could become one of our most interesting research components.
+
+Phase 5 — Teacher distillation
+
+Use a pretrained small Transformer as a teacher and train our compressed ASRN version as its student.
+
+Start with a vision Transformer for image classification. This gives us a controlled benchmark before attempting image generation.
+
+Measure whether the compressed student preserves the teacher's outputs and validation accuracy.
+
+Phase 6 — Actual image generation
+Advanced experiment
+
+Now move to a small Diffusion Transformer.
+
+I suggest beginning with class-conditioned generation on CIFAR-10 at 32×32 resolution.
+
+Why?
+
+It allows us to test image generation, diffusion behaviour and visual quality without needing a huge image dataset or enormous teacher model.
+
+Only after succeeding here should we investigate higher-resolution, text-conditioned image generation.
+
+5. Benchmarking strategy
+
+We must measure more than the final model's file size.
+
+Metric
+
+	
+
+Windows
+
+	
+
+Mac
+
+
+
+
+Checkpoint size
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+Peak GPU memory
+
+	
+
+CUDA
+
+	
+
+MPS, where available
+
+
+
+
+Peak system RAM
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+CPU inference time
+
+	
+
+Yes
+
+	
+
+Yes
+
+
+
+
+GPU inference time
+
+	
+
+RTX 5080
+
+	
+
+M1
+
+
+
+
+Image quality
+
+	
+
+Yes
+
+	
+
+Yes
+
+For CUDA memory measurement, PyTorch provides torch.cuda.max_memory_allocated() and torch.cuda.reset_peak_memory_stats(). 
+PyTorch main documentation
++1
+
+I would also track:
+
+Effective bits per original parameter.
+
+Relative weight reconstruction error.
+
+Activation-weighted output error.
+
+FID for generated images.
+
+CLIP alignment for text-conditioned generation.
+
+Peak RAM during the complete inference pipeline.
+
+The Mac will be particularly useful for testing the real goal: can a model load and generate without consuming excessive memory?
+
+6. Experiment comparison table
+
+Every experiment should produce a row in our results:
+
+Model
+
+	
+
+File size
+
+	
+
+Peak RAM
+
+	
+
+Latency
+
+	
+
+Quality
+
+
+
+
+FP16 baseline
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+Reference
+
+
+
+
+INT8
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+
+
+
+INT4
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+
+
+
+Independent low-rank
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+
+
+
+Shared basis
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+
+
+
+Shared + codebook
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+
+
+
+Complete ASRN
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+	
+
+—
+
+This will tell us whether ASRN is actually better than existing approaches.
+
+7. Our immediate next steps
+
+I would follow this exact order:
+
+ASRN initial checklist
+
+0 of 8 completed
+
+0%
+
+Install WSL2 and Ubuntu on Windows
+Install CUDA-compatible PyTorch
+Verify RTX 5080 GPU detection
+Install PyTorch with MPS on Mac
+Create the ASRN GitHub repository
+Build the baseline linear-layer experiment
+Implement shared-basis factorization
+Benchmark against independent SVD
+My final recommendation
+
+Don't start with image generation. Don't start with a large pretrained model. And don't start by implementing all five ASRN components.
+
+Start with the mathematical foundation: shared-basis factorization.
+
+Our first research milestone should answer three questions:
+
+Can we share basis matrices across layers without significant functional loss?
+
+Does combining the shared basis with compressed coefficients outperform independent low-rank factorization at the same storage budget?
+
+Can we execute the resulting representation without reconstructing the full weight matrices?
+
+One particularly important objective: eventually, I want the ASRN checkpoint to be directly executable on your 8 GB M1 Mac without expanding its compressed weights into full-precision matrices.
+
+That would make our work much more meaningful than simply producing a smaller model file. It would demonstrate actual memory-efficient neural network execution.
+
+we have write code and other things so i can run on both laptops
+
+Worked for 4m 19s
+
+I've created the first runnable ASRN Research Starter v0.1. It includes the initial Python implementation, experiments, tests and setup instructions for both laptops.
+
+ASRN Research Starter
+
+Python · PyTorch · Research prototype · v0.1
+
+Created
+Download ASRN project ZIP
+
+Read installation and experiment instructions⁠
+
+Read ASRN research notes⁠
+
+What's implemented
+
+Component
+
+	
+
+Status
+
+
+
+
+Shared-basis SVD
+
+	
+
+Implemented
+
+
+
+
+Independent SVD comparison
+
+	
+
+Implemented
+
+
+
+
+Factorized inference layer
+
+	
+
+Implemented
+
+
+
+
+Synthetic test scenarios
+
+	
+
+Implemented
+
+
+
+
+Learned codebooks
+
+	
+
+Next
+
+
+
+
+Adaptive precision
+
+	
+
+Next
+
+
+
+
+Low-rank residual training
+
+	
+
+Next
+
+
+
+
+Teacher distillation
+
+	
+
+Later
+
+
+
+
+Image generation
+
+	
+
+Later
+
+First experiments already tested
+
+I ran the initial implementation on CPU. Four automated tests passed.
+
+An interesting preliminary result:
+
+Shared-subspace synthetic experiment
+
+Six matrices, 128 × 128, approximately matched parameter budgets.
+
+Shared basis, rank 16
+0.6418 error
+
+Independent SVD, rank 9
+0.7270 error
+
+Promising preliminary result
+
+Lower error is better. This is synthetic weight reconstruction, not image quality.
+
+But on independently generated subspaces, shared basis performed worse. That's useful: it tells us that identifying which layers should share knowledge will be important.
+
+How to start on each laptop
+
+Windows RTX 5080
+
+Install WSL2 and Ubuntu 24.04.
+
+Install the Windows NVIDIA driver.
+
+Install CUDA-enabled PyTorch using the official installer .
+
+Follow the project's README.
+
+NVIDIA specifically advises against installing a separate Linux display driver inside WSL. 
+CUDA on WSL 13.5 documentation
+
+Mac M1
+
+Install PyTorch using:
+
+bash
+pip install torch torchvision torchaudio
+
+PyTorch supports M1 GPU acceleration through MPS. 
+Apple Developer
+
+Then, on both machines, from the project root:
+
+bash
+pip install -e . --no-deps
+pip install pytest ruff
+
+python experiments/00_environment.py
+
+pytest
+
+python experiments/01_shared_basis.py \
+  --layers 8 \
+  --features 512 \
+  --rank 64 \
+  --true-rank 96 \
+  --scenario shared
+
+Important: I've verified the implementation in a CPU environment, not on your physical RTX 5080 or M1. The environment-check script will verify the actual hardware when you run it.
+
+Our first milestone
+
+Let's not jump into diffusion models yet.
+
+First, run the same experiments on both laptops and collect the JSON reports.
+
+Then we can work on the most interesting part: learned shared codebooks and adaptive precision allocation.
+
+That's where I want ASRN to start developing an identity beyond existing SVD compression techniques.
+
+If you want, I can:
+
+Добавить код запуска на обоих ноутбуках
+Создать инструкции по установке и запуску
+Подготовить шаблон отчета по экспериментам
+
+ChatGPT is AI and can make mistakes.
+
+New chat
+Images
+Plugins
+See plans and pricing
+Help
+Deep research
+Settings
+Get responses tailored to you
+
+Log in to get answers based on saved chats, plus create images and upload files.
+
+Log in
+
+You’ll get smarter responses and can upload files, images, and more.
+
+Log in
+Chat with ChatGPT

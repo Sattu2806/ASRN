@@ -1,0 +1,7 @@
+# command: python3 -m experiments.sanity_asrn
+# started: 2026-12-07 19:44
+# commit: b4fe395
+original: V2 top1 0.6235 (n=2000)
+asrn-full-c16-b16    14.24 MB  weight err mean 3.00e-07 max 4.07e-07  V2 top1 0.6235 agree 1.0000 kl -0.000
+asrn-full-c8-b8      7.74 MB  weight err mean 1.24e-02 max 3.49e-02  V2 top1 0.6260 agree 0.9710 kl 0.004
+asrn-full-c4-b16     6.44 MB  weight err mean 1.62e-01 max 3.48e-01  V2 top1 0.4730 agree 0.5890 kl 0.816
