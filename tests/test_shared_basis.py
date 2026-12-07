@@ -1,0 +1,45 @@
+import torch
+from compression import budget as bd
+from compression.svd_initializer import low_rank, shared_basis
+from experiments.synthetic import weight_group
+from models.shared_basis import SharedBasisLinear
+
+
+def test_full_rank_shared_basis_is_exact():
+    ws = weight_group(4, 32, 48, 8, 0.5)
+    sb = shared_basis(ws, 32)
+    for i, w in enumerate(ws):
+        assert torch.allclose(sb.weight(i), w, atol=1e-4)
+
+
+def test_linear_matches_reconstructed_weight():
+    ws = weight_group(3, 16, 24, 4, 0.9)
+    sb = shared_basis(ws, 8)
+    bias = torch.randn(16)
+    lin = SharedBasisLinear(sb, 1, bias)
+    x = torch.randn(5, 24)
+    assert torch.allclose(lin(x), x @ sb.weight(1).T + bias, atol=1e-5)
+
+
+def test_shared_beats_independent_when_subspace_is_shared():
+    ws = weight_group(8, 64, 64, 8, 1.0)
+    budget = bd.dense_params(64, 64, 8) // 8
+    k = bd.shared_rank_for_budget(64, 64, 8, budget)
+    r = bd.rank_for_budget(64, 64, 8, budget)
+    sb = shared_basis(ws, k)
+    e_sh = sum((w - sb.weight(i)).norm() for i, w in enumerate(ws))
+    e_in = sum((w - a @ d).norm() for w, (a, d) in zip(ws, (low_rank(w, r) for w in ws)))
+    assert e_sh < e_in
+
+
+def test_budget_counts():
+    assert bd.shared_params(10, 20, 3, 4) == 10 * 4 + 3 * 4 * 20
+    assert bd.independent_params(10, 20, 3, 2) == 3 * 2 * 30
+
+
+def test_low_rank_aw_full_rank_is_exact():
+    from compression.svd_initializer import input_whitener, low_rank_aw
+    w = torch.randn(12, 10)
+    s = input_whitener(torch.randn(200, 10))
+    a, d = low_rank_aw(w, 10, s)
+    assert torch.allclose(a @ d, w, atol=1e-3)
