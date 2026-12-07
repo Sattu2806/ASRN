@@ -1,0 +1,383 @@
+{
+  "config": {
+    "layers": 12,
+    "out": 256,
+    "in_f": 256,
+    "shared_dim": 64,
+    "shared_fracs": [
+      0.0,
+      0.5,
+      0.9
+    ],
+    "budgets": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "samples": 2048,
+    "seed": 0,
+    "results": "results/exp1"
+  },
+  "rows": [
+    {
+      "shared_frac": 0.0,
+      "budget": 0.1,
+      "method": "independent",
+      "rank": 12,
+      "params": 73728,
+      "compression": 10.666666666666666,
+      "weight_err": 0.7023527274529139,
+      "output_err": 0.6981427619854609
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.1,
+      "method": "shared",
+      "rank": 23,
+      "params": 76544,
+      "compression": 10.274247491638796,
+      "weight_err": 0.8291502644618353,
+      "output_err": 0.834011564652125
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.1,
+      "method": "independent-aw",
+      "rank": 12,
+      "params": 73728,
+      "compression": 10.666666666666666,
+      "weight_err": 0.7959764649470648,
+      "output_err": 0.34683102866013843
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.1,
+      "method": "shared-aw",
+      "rank": 23,
+      "params": 76544,
+      "compression": 10.274247491638796,
+      "weight_err": 0.902922103802363,
+      "output_err": 0.6155584752559662
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.25,
+      "method": "independent",
+      "rank": 32,
+      "params": 196608,
+      "compression": 4.0,
+      "weight_err": 0.5807905942201614,
+      "output_err": 0.5837841878334681
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.25,
+      "method": "shared",
+      "rank": 59,
+      "params": 196352,
+      "compression": 4.005215123859192,
+      "weight_err": 0.6894808957974116,
+      "output_err": 0.6906591852506002
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.25,
+      "method": "independent-aw",
+      "rank": 32,
+      "params": 196608,
+      "compression": 4.0,
+      "weight_err": 0.6686583111683527,
+      "output_err": 0.21888172750671706
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.25,
+      "method": "shared-aw",
+      "rank": 59,
+      "params": 196352,
+      "compression": 4.005215123859192,
+      "weight_err": 0.7695697744687399,
+      "output_err": 0.42078128457069397
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.5,
+      "method": "independent",
+      "rank": 64,
+      "params": 393216,
+      "compression": 2.0,
+      "weight_err": 0.47476770728826523,
+      "output_err": 0.4770483647783597
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.5,
+      "method": "shared",
+      "rank": 118,
+      "params": 392704,
+      "compression": 2.002607561929596,
+      "weight_err": 0.5211742222309113,
+      "output_err": 0.5213811000188192
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.5,
+      "method": "independent-aw",
+      "rank": 64,
+      "params": 393216,
+      "compression": 2.0,
+      "weight_err": 0.5538754562536875,
+      "output_err": 0.14419728765885034
+    },
+    {
+      "shared_frac": 0.0,
+      "budget": 0.5,
+      "method": "shared-aw",
+      "rank": 118,
+      "params": 392704,
+      "compression": 2.002607561929596,
+      "weight_err": 0.5940661480029424,
+      "output_err": 0.2658596560359001
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.1,
+      "method": "independent",
+      "rank": 12,
+      "params": 73728,
+      "compression": 10.666666666666666,
+      "weight_err": 0.8074685037136078,
+      "output_err": 0.8050926228364309
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.1,
+      "method": "shared",
+      "rank": 23,
+      "params": 76544,
+      "compression": 10.274247491638796,
+      "weight_err": 0.8428771644830704,
+      "output_err": 0.8440080086390177
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.1,
+      "method": "independent-aw",
+      "rank": 12,
+      "params": 73728,
+      "compression": 10.666666666666666,
+      "weight_err": 0.8782276709874471,
+      "output_err": 0.3796648755669594
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.1,
+      "method": "shared-aw",
+      "rank": 23,
+      "params": 76544,
+      "compression": 10.274247491638796,
+      "weight_err": 0.8942839652299881,
+      "output_err": 0.6113506903251013
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.25,
+      "method": "independent",
+      "rank": 32,
+      "params": 196608,
+      "compression": 4.0,
+      "weight_err": 0.6262686848640442,
+      "output_err": 0.6205850640932719
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.25,
+      "method": "shared",
+      "rank": 59,
+      "params": 196352,
+      "compression": 4.005215123859192,
+      "weight_err": 0.6136932472387949,
+      "output_err": 0.6084476162989935
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.25,
+      "method": "independent-aw",
+      "rank": 32,
+      "params": 196608,
+      "compression": 4.0,
+      "weight_err": 0.7208687514066696,
+      "output_err": 0.23251191029946008
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.25,
+      "method": "shared-aw",
+      "rank": 59,
+      "params": 196352,
+      "compression": 4.005215123859192,
+      "weight_err": 0.708950420220693,
+      "output_err": 0.38995081682999927
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.5,
+      "method": "independent",
+      "rank": 64,
+      "params": 393216,
+      "compression": 2.0,
+      "weight_err": 0.40942466010649997,
+      "output_err": 0.412050964931647
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.5,
+      "method": "shared",
+      "rank": 118,
+      "params": 392704,
+      "compression": 2.002607561929596,
+      "weight_err": 0.40316631893316907,
+      "output_err": 0.4059449111421903
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.5,
+      "method": "independent-aw",
+      "rank": 64,
+      "params": 393216,
+      "compression": 2.0,
+      "weight_err": 0.5043852999806404,
+      "output_err": 0.13313359022140503
+    },
+    {
+      "shared_frac": 0.5,
+      "budget": 0.5,
+      "method": "shared-aw",
+      "rank": 118,
+      "params": 392704,
+      "compression": 2.002607561929596,
+      "weight_err": 0.4758804167310397,
+      "output_err": 0.21958170707027116
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.1,
+      "method": "independent",
+      "rank": 12,
+      "params": 73728,
+      "compression": 10.666666666666666,
+      "weight_err": 0.8231073717276255,
+      "output_err": 0.8234940220912298
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.1,
+      "method": "shared",
+      "rank": 23,
+      "params": 76544,
+      "compression": 10.274247491638796,
+      "weight_err": 0.7822779466708502,
+      "output_err": 0.7724944005409876
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.1,
+      "method": "independent-aw",
+      "rank": 12,
+      "params": 73728,
+      "compression": 10.666666666666666,
+      "weight_err": 0.883425697684288,
+      "output_err": 0.3784506196777026
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.1,
+      "method": "shared-aw",
+      "rank": 23,
+      "params": 76544,
+      "compression": 10.274247491638796,
+      "weight_err": 0.8182040949662527,
+      "output_err": 0.5526557316382726
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.25,
+      "method": "independent",
+      "rank": 32,
+      "params": 196608,
+      "compression": 4.0,
+      "weight_err": 0.5719718833764394,
+      "output_err": 0.5724887053171793
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.25,
+      "method": "shared",
+      "rank": 59,
+      "params": 196352,
+      "compression": 4.005215123859192,
+      "weight_err": 0.35748790949583054,
+      "output_err": 0.3550377960006396
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.25,
+      "method": "independent-aw",
+      "rank": 32,
+      "params": 196608,
+      "compression": 4.0,
+      "weight_err": 0.6622224946816763,
+      "output_err": 0.2101625973979632
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.25,
+      "method": "shared-aw",
+      "rank": 59,
+      "params": 196352,
+      "compression": 4.005215123859192,
+      "weight_err": 0.4118201732635498,
+      "output_err": 0.23179570337136587
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.5,
+      "method": "independent",
+      "rank": 64,
+      "params": 393216,
+      "compression": 2.0,
+      "weight_err": 0.21817605073253313,
+      "output_err": 0.2196801838775476
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.5,
+      "method": "shared",
+      "rank": 118,
+      "params": 392704,
+      "compression": 2.002607561929596,
+      "weight_err": 0.18114128957192102,
+      "output_err": 0.1834011971950531
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.5,
+      "method": "independent-aw",
+      "rank": 64,
+      "params": 393216,
+      "compression": 2.0,
+      "weight_err": 0.27689505616823834,
+      "output_err": 0.07686010872324307
+    },
+    {
+      "shared_frac": 0.9,
+      "budget": 0.5,
+      "method": "shared-aw",
+      "rank": 118,
+      "params": 392704,
+      "compression": 2.002607561929596,
+      "weight_err": 0.2134163479010264,
+      "output_err": 0.1009369467695554
+    }
+  ]
+}
