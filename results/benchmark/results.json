@@ -1,0 +1,210 @@
+{
+  "config": {
+    "model": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "root": "data",
+    "calib": 256,
+    "limit": null,
+    "variants": [
+      "int8",
+      "int4",
+      "int3",
+      "vq-3bit",
+      "lowrank-75",
+      "asrn-2basis-75"
+    ],
+    "bs": 64,
+    "workers": 4,
+    "results": "results/benchmark"
+  },
+  "rows": [
+    {
+      "variant": "original-fp32",
+      "description": "unmodified pretrained model",
+      "size_mb": 22.869664,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 1.0,
+          "kl": 0.0,
+          "top1": 0.6281999945640564,
+          "top5": 0.8485000133514404
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 1.0,
+          "kl": 0.0
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 1.0,
+          "kl": 0.0,
+          "top1": 0.7910827994346619,
+          "top5": 0.9549044370651245
+        }
+      },
+      "eval_s": 260.7406141757965
+    },
+    {
+      "variant": "int8",
+      "description": "uniform 8-bit rounding",
+      "size_mb": 6.292304,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 0.986299991607666,
+          "kl": 0.0007081350777298212,
+          "top1": 0.6283000111579895,
+          "top5": 0.8493000268936157
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.9915000200271606,
+          "kl": 0.0004865089140366763
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 0.9951592087745667,
+          "kl": 0.00045263959327712655,
+          "top1": 0.7923566699028015,
+          "top5": 0.9554139971733093
+        }
+      },
+      "eval_s": 258.546911239624
+    },
+    {
+      "variant": "int4",
+      "description": "uniform 4-bit rounding",
+      "size_mb": 3.638096,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 0.7735999822616577,
+          "kl": 0.2662126123905182,
+          "top1": 0.5842000246047974,
+          "top5": 0.817300021648407
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.8460000157356262,
+          "kl": 0.18810074031352997
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 0.8522292971611023,
+          "kl": 0.20090968906879425,
+          "top1": 0.7577069997787476,
+          "top5": 0.9347770810127258
+        }
+      },
+      "eval_s": 273.019483089447
+    },
+    {
+      "variant": "int3",
+      "description": "uniform 3-bit rounding",
+      "size_mb": 2.974544,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 0.20069999992847443,
+          "kl": 3.3065967559814453,
+          "top1": 0.17810000479221344,
+          "top5": 0.3675000071525574
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.25949999690055847,
+          "kl": 2.9750924110412598
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 0.2522293031215668,
+          "kl": 3.340407371520996,
+          "top1": 0.2568152844905853,
+          "top5": 0.4435668885707855
+        }
+      },
+      "eval_s": 277.7867441177368
+    },
+    {
+      "variant": "vq-3bit",
+      "description": "learned vector codebook, ~3 bits/weight",
+      "size_mb": 2.851152,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 0.5559999942779541,
+          "kl": 1.009161114692688,
+          "top1": 0.45829999446868896,
+          "top5": 0.7050999999046326
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.6790000200271606,
+          "kl": 0.7878023386001587
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 0.6578344106674194,
+          "kl": 0.822084903717041,
+          "top1": 0.6076433062553406,
+          "top5": 0.8428025245666504
+        }
+      },
+      "eval_s": 294.63475942611694
+    },
+    {
+      "variant": "lowrank-75",
+      "description": "per-layer activation-aware low-rank, 75% params, fp16",
+      "size_mb": 8.771408,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 0.1525000035762787,
+          "kl": 3.2677714824676514,
+          "top1": 0.1362999975681305,
+          "top5": 0.3366999924182892
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.265500009059906,
+          "kl": 2.8859684467315674
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 0.23643311858177185,
+          "kl": 3.129305601119995,
+          "top1": 0.2259872555732727,
+          "top5": 0.4331210255622864
+        }
+      },
+      "eval_s": 289.57076930999756
+    },
+    {
+      "variant": "asrn-2basis-75",
+      "description": "ASRN 2 shared bases (blocks 0-5, 6-11), 75% params, fp16",
+      "size_mb": 8.76296,
+      "metrics": {
+        "imagenetv2": {
+          "n": 10000,
+          "agreement": 0.22550000250339508,
+          "kl": 2.7223336696624756,
+          "top1": 0.20149999856948853,
+          "top5": 0.42289999127388
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.3434999883174896,
+          "kl": 2.2380504608154297
+        },
+        "imagenette_val": {
+          "n": 3925,
+          "agreement": 0.27515923976898193,
+          "kl": 2.676373243331909,
+          "top1": 0.25121018290519714,
+          "top5": 0.5082802772521973
+        }
+      },
+      "eval_s": 476.16843843460083
+    }
+  ]
+}
