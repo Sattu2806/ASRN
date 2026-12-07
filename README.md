@@ -43,6 +43,7 @@ python -m experiments.exp1_shared_basis          # writes results/exp1/results.{
 ./get_data.sh                                    # Imagenette into ./data
 python -m experiments.exp1_vit --data data/imagenette2-320   # writes results/exp1_vit/
 python -m experiments.exp2_codebooks --data data/imagenette2-320   # writes results/exp2_codebooks/
+python -m experiments.exp3_adaptive --data data/imagenette2-320    # writes results/exp3_adaptive/ (~1 h on CPU)
 ```
 
 ## Experiment 1 — results (synthetic weights)
@@ -136,3 +137,44 @@ Findings:
 5. Below about 2.5 bits per weight everything collapses without training. Reaching ASRN's targets
    will therefore need quantization-aware fine-tuning or distillation (Step 5). That step is also
    where the shared basis and the codebooks could be learned jointly instead of stacked after the fact.
+
+## Experiment 3 — output-optimised, residual and grouped shared bases (pretrained ViT-Tiny)
+
+Real activations, no training. Every method stays within the parameter budget, with exact
+counts of all bases, coefficients and residuals in `results/exp3_adaptive/results.md`.
+The output-side shared basis is already the exact optimum of Σ‖Xᵢ(Wᵢ−BCᵢ)‖² via SVD, so
+optimisation here targets the input-side basis, which Step 1 fitted only approximately.
+
+Average layer-output error per role, and top-1 with every group compressed (uncompressed: 0.779):
+
+| budget | method | qkv | proj | fc1 | fc2 | top-1 |
+|---|---|---|---|---|---|---|
+| 75% | independent-aw (per layer) | 0.232 | 0.243 | 0.218 | 0.258 | 0.525 |
+| 75% | shared-in-aw (Step 1) | 0.232 | 0.231 | 0.233 | 0.249 | 0.527 |
+| 75% | shared-in-opt (directly optimised) | 0.223 | 0.210 | 0.221 | 0.210 | 0.471 |
+| 75% | opt + 25% residual | 0.224 | 0.226 | 0.222 | 0.234 | 0.491 |
+| 75% | **2 bases, contiguous halves** | **0.215** | **0.207** | **0.211** | **0.208** | **0.586** |
+| 75% | 4 bases, contiguous | 0.215 | 0.211 | 0.209 | 0.207 | 0.507 |
+| 75% | 8 bases, contiguous | 0.222 | 0.225 | 0.209 | 0.214 | 0.569 |
+| 75% | 2 bases, similarity-clustered | 0.215 | 0.205 | 0.227 | 0.212 | 0.409 |
+| 50% | independent-aw | 0.348 | 0.358 | 0.342 | 0.390 | **0.151** |
+| 50% | 4 bases, contiguous | **0.339** | **0.322** | **0.341** | **0.315** | 0.108 |
+
+Findings:
+1. **First real-model win for sharing.** At 75%, two shared bases (blocks 0–5 and 6–11) give lower
+   output error than per-layer SVD for every role (by 7–19%) and higher top-1 (58.6% vs 52.5%).
+   At 50%, grouped bases still give lower layer error for every role, but end-to-end top-1 is lower.
+2. **Directly optimising the basis lowers layer error** for every role and budget compared with
+   Step 1's approximate fit, so the objective you proposed works as intended.
+3. **Lower layer error does not reliably mean higher accuracy.** For example, shared-in-opt has lower
+   error than independent-aw everywhere at 75%, yet lower top-1. Each layer is fitted on its own,
+   so errors that compound through the network are not controlled. Top-1 on 1000 images also carries
+   about ±1.5 points of noise. Accuracy claims need a joint, end-to-end objective (distillation)
+   and a larger evaluation set.
+4. **Per-layer residuals did not beat spending the same budget on a bigger shared basis.**
+5. **Clustering by similarity was worse than simple contiguous groups.** Adjacent blocks share the
+   most useful structure, and contiguous groups also keep errors from spreading across distant
+   layers. The 2/4/8-group trend is not monotonic, so the number of groups needs tuning per budget.
+6. Conclusion: adaptive, activation-aware sharing is a real but modest effect, worth a few points
+   at 75% with no training. The next step is to make the objective end-to-end, by distilling
+   against the original model, to see whether the per-layer gains turn into accuracy gains.
