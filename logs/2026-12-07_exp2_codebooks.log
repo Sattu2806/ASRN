@@ -1,0 +1,20 @@
+baseline top-1 0.7790; 5,308,416 weights = 21.23 MB fp32, 10.62 MB fp16
+rtn-8          8.25 b/w 5.474 MB top1 0.7810 agree 0.9940 qkv:0.005 proj:0.005 fc1:0.005 fc2:0.006 (11s)
+rtn-4          4.25 b/w 2.820 MB top1 0.7340 agree 0.8410 qkv:0.099 proj:0.093 fc1:0.098 fc2:0.110 (11s)
+rtn-3          3.25 b/w 2.157 MB top1 0.2640 agree 0.2440 qkv:0.230 proj:0.219 fc1:0.227 fc2:0.254 (11s)
+rtn-2          2.25 b/w 1.493 MB top1 0.0000 agree 0.0000 qkv:0.628 proj:0.626 fc1:0.614 fc2:0.660 (12s)
+km-4           4.06 b/w 2.697 MB top1 0.6640 agree 0.7580 qkv:0.115 proj:0.099 fc1:0.111 fc2:0.112 (18s)
+km-3           3.06 b/w 2.033 MB top1 0.4410 agree 0.4660 qkv:0.194 proj:0.175 fc1:0.188 fc2:0.186 (15s)
+km-2           2.06 b/w 1.369 MB top1 0.0060 agree 0.0150 qkv:0.345 proj:0.323 fc1:0.337 fc2:0.335 (15s)
+km-4-shared    4.06 b/w 2.696 MB top1 0.6650 agree 0.7340 qkv:0.119 proj:0.106 fc1:0.121 fc2:0.129 (17s)
+km-3-shared    3.06 b/w 2.032 MB top1 0.3820 agree 0.4130 qkv:0.199 proj:0.182 fc1:0.198 fc2:0.225 (15s)
+km-2-shared    2.06 b/w 1.369 MB top1 0.0070 agree 0.0140 qkv:0.350 proj:0.328 fc1:0.341 fc2:0.431 (13s)
+vq-d2-6        3.06 b/w 2.033 MB top1 0.6230 agree 0.6660 qkv:0.160 proj:0.158 fc1:0.160 fc2:0.160 (27s)
+vq-d2-5        2.56 b/w 1.701 MB top1 0.2400 agree 0.2560 qkv:0.224 proj:0.220 fc1:0.221 fc2:0.220 (21s)
+vq-d4-8        2.07 b/w 1.377 MB top1 0.1210 agree 0.1360 qkv:0.267 proj:0.265 fc1:0.262 fc2:0.253 (63s)
+asrn-0.75-4    3.06 b/w 2.032 MB top1 0.0120 agree 0.0210 qkv:0.298 proj:0.275 fc1:0.284 fc2:0.348 (17s)
+asrn-0.75-3    2.31 b/w 1.535 MB top1 0.0000 agree 0.0090 qkv:0.381 proj:0.335 fc1:0.362 fc2:0.476 (13s)
+asrn-1.0-3     3.06 b/w 2.032 MB top1 0.0040 agree 0.0120 qkv:0.297 proj:0.261 fc1:0.295 fc2:0.440 (17s)
+asrn-1.0-2     2.06 b/w 1.369 MB top1 0.0000 agree 0.0000 qkv:0.544 proj:0.454 fc1:0.572 fc2:0.652 (16s)
+
+[exited with code 0]

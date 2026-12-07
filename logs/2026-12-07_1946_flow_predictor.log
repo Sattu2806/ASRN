@@ -1,0 +1,12 @@
+# command: python3 -m experiments.flow_predictor
+# started: 2026-12-07 19:46
+# commit: b4fe395
+qkv rows-pde=-1.253dB rows-pde-sorted=-0.402dB rows-stencil3=+0.000dB rows-stencil3-sorted=+0.362dB cols-pde=-1.259dB cols-pde-sorted=-0.910dB cols-stencil3=+0.000dB cols-stencil3-sorted=+0.082dB
+proj rows-pde=-1.270dB rows-pde-sorted=-0.851dB rows-stencil3=+0.001dB rows-stencil3-sorted=+0.107dB cols-pde=-1.249dB cols-pde-sorted=-0.800dB cols-stencil3=+0.000dB cols-stencil3-sorted=+0.125dB
+fc1 rows-pde=-1.232dB rows-pde-sorted=-0.347dB rows-stencil3=+0.001dB rows-stencil3-sorted=+0.394dB cols-pde=-1.288dB cols-pde-sorted=-0.908dB cols-stencil3=+0.000dB cols-stencil3-sorted=+0.089dB
+fc2 rows-pde=-1.265dB rows-pde-sorted=-0.975dB rows-stencil3=+0.000dB rows-stencil3-sorted=+0.055dB cols-pde=-1.246dB cols-pde-sorted=-0.336dB cols-stencil3=+0.000dB cols-stencil3-sorted=+0.409dB
+original V2 top1 0.6235 (n=2000)
+direct           2.999 b/w  weight MSE 7.880e-05  V2 top1 0.5415 agree 0.6925
+pde-sorted       2.998 b/w  weight MSE 9.711e-05  V2 top1 0.5125 agree 0.6400
+stencil3-sorted  2.998 b/w  weight MSE 7.879e-05  V2 top1 0.5430 agree 0.6740
+# finished: 2026-12-07 19:57 exit=0

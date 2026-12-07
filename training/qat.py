@@ -86,3 +86,63 @@ class ASRNLinear(nn.Module):
 def set_module(model: nn.Module, name: str, new: nn.Module):
     parent, _, child = name.rpartition(".")
     setattr(model.get_submodule(parent) if parent else model, child, new)
+
+
+class VQGroup(nn.Module):
+    """Vector-codebook representation of several matrices, trainable for recovery fine-tuning.
+
+    Each matrix row is split into blocks of `dim` values; every block stores a fixed index into a
+    shared codebook (K x dim). The codebook entries and the per-row fp16 scales are trainable;
+    the discrete assignments stay fixed (codebook-only recovery). Built from compression.codebook.
+    """
+
+    def __init__(self, mats: list[torch.Tensor], colws: list[torch.Tensor], bits: int, dim: int, iters: int = 25):
+        super().__init__()
+        from compression.codebook import _blocks, kmeans
+        parts = [_blocks(m.detach().double(), cw.double().unsqueeze(0), dim) for m, cw in zip(mats, colws)]
+        v = torch.cat([p[0] for p in parts]); w = torch.cat([p[1] for p in parts])
+        c, a = kmeans(v, w, 2 ** bits, iters)
+        self.codebook = nn.Parameter(c.float())
+        self.scales = nn.ParameterList([nn.Parameter(p[2].float().clone()) for p in parts])
+        self.shapes = [tuple(m.shape) for m in mats]
+        off = 0
+        for i, p in enumerate(parts):
+            self.register_buffer(f"assign{i}", a[off:off + len(p[0])].clone()); off += len(p[0])
+        self.bits, self.dim = bits, dim
+
+    def weight(self, i: int) -> torch.Tensor:
+        rows, cols = self.shapes[i]
+        return self.codebook[getattr(self, f"assign{i}")].reshape(rows, cols) * self.scales[i]
+
+    def storage_bits(self):
+        return (self.codebook.numel() * 16 + sum(r * c // self.dim for r, c in self.shapes) * self.bits
+                + sum(s.numel() for s in self.scales) * 16)
+
+
+class GroupLinear(nn.Module):
+    """Linear layer whose weight comes from a shared group module (VQGroup or ASRNVQGroup)."""
+
+    def __init__(self, group: nn.Module, index: int, bias: torch.Tensor | None):
+        super().__init__()
+        self.group = [group]
+        self.index = index
+        self.bias = nn.Parameter(bias.detach().clone()) if bias is not None else None
+
+    def forward(self, x):
+        g = self.group[0]
+        if isinstance(g, ASRNVQGroup):  # factored: x B^T C_i^T, never materialise W_i
+            return F.linear(F.linear(x, fake_quant(g.basis, g.basis_bits)), g.coeffs.weight(self.index), self.bias)
+        return F.linear(x, g.weight(self.index), self.bias)
+
+
+class ASRNVQGroup(nn.Module):
+    """ASRN with vector-coded coefficients: W_i = VQ(C_i) @ fq_b(B), basis and codebook trained jointly."""
+
+    def __init__(self, basis, coeffs, coeff_colws, basis_bits: int, vq_bits: int, vq_dim: int):
+        super().__init__()
+        self.basis = nn.Parameter(basis.float().clone())
+        self.basis_bits = basis_bits
+        self.coeffs = VQGroup(coeffs, coeff_colws, vq_bits, vq_dim)
+
+    def storage_bits(self):
+        return quant_bits(self.basis.shape, self.basis_bits) + self.coeffs.storage_bits()

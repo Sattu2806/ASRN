@@ -21,7 +21,7 @@ from experiments.benchmark import calibration_grams
 from experiments.exp1_vit import linear_groups
 from training.distill import distill
 from training.evaluate import Evaluator
-from training.qat import ASRNGroup, ASRNLinear, QuantLinear, set_module
+from training.qat import ASRNGroup, ASRNLinear, ASRNVQGroup, GroupLinear, QuantLinear, VQGroup, set_module
 
 
 def build(model, variant, groups, g_cal):
@@ -33,9 +33,35 @@ def build(model, variant, groups, g_cal):
             for name, lin in layers:
                 q = QuantLinear(lin, bits); set_module(model, name, q); holders.append(q)
         return holders
+    if variant.startswith("vq-"):  # vq-d2-6: blocks of 2, 6-bit index, one codebook per role
+        _, d, bits = variant.split("-")
+        for layers in groups.values():
+            grp = VQGroup([lin.weight for _, lin in layers], [g_cal[n].diagonal() for n, _ in layers], int(bits), int(d[1:]))
+            model.add_module(f"vq_{layers[0][0].replace('.', '_')}", grp); holders.append(grp)
+            for j, (name, lin) in enumerate(layers):
+                set_module(model, name, GroupLinear(grp, j, lin.bias))
+        return holders
+    if variant.startswith("asrnvq-"):  # asrnvq-0.75-d2-8-b8: rank 75%, coeffs VQ pairs 8-bit idx, basis int8
+        _, f, d, bits, bb = variant.split("-")
+        f, d, bits, bb = float(f), int(d[1:]), int(bits), int(bb[1:])
+        for layers in groups.values():
+            for idx in cluster_layers(len(layers), 2):
+                sub = [layers[i] for i in idx]
+                ws = [lin.weight.detach().double() for _, lin in sub]
+                gs = [g_cal[name].double() for name, _ in sub]
+                out_f, in_f = ws[0].shape
+                k = int(f * len(sub) * out_f * in_f) // (in_f + len(sub) * out_f)
+                k = max(8, min(in_f, k // 8 * 8))
+                b, cs = shared_input_basis(ws, k, gs)
+                grp = ASRNVQGroup(b, [c.float() for c in cs], [(b @ g @ b.T).diagonal().float() for g in gs], bb, bits, d)
+                model.add_module(f"asrnvq_{sub[0][0].replace('.', '_')}", grp); holders.append(grp)
+                for j, (name, lin) in enumerate(sub):
+                    set_module(model, name, GroupLinear(grp, j, lin.bias))
+        return holders
     if variant.startswith("asrn"):
         _, f, cb, bb = variant.split("-")
-        f, cb, bb = float(f), int(cb[1:]), int(bb[1:])
+        full = f == "full"  # k = in_features: exact reparameterisation (sanity check)
+        f, cb, bb = (1.0 if full else float(f)), int(cb[1:]), int(bb[1:])
         for layers in groups.values():
             n = len(layers)
             for idx in cluster_layers(n, 2):
@@ -44,7 +70,7 @@ def build(model, variant, groups, g_cal):
                 gs = [g_cal[name].double() for name, _ in sub]
                 out_f, in_f = ws[0].shape
                 k = int(f * len(sub) * out_f * in_f) // (in_f + len(sub) * out_f)
-                k = max(8, min(in_f, k // 8 * 8))
+                k = in_f if full else max(8, min(in_f, k // 8 * 8))
                 b, cs = shared_input_basis(ws, k, gs)
                 grp = ASRNGroup(b, cs, bb, cb)
                 model.add_module(f"asrn_{sub[0][0].replace('.', '_')}", grp)  # register shared params once

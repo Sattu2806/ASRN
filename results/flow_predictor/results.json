@@ -1,0 +1,89 @@
+{
+  "config": {
+    "model": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "root": "data",
+    "target_bpw": 3.0,
+    "eval_limit": 2000,
+    "threads": 1,
+    "results": "results/flow_predictor"
+  },
+  "open_loop_gain_db": [
+    {
+      "role": "qkv",
+      "rows-pde": -1.2532299100679822,
+      "rows-pde-sorted": -0.4024277913008473,
+      "rows-stencil3": 0.00017726038278143173,
+      "rows-stencil3-sorted": 0.3617585978036115,
+      "cols-pde": -1.2588308607685812,
+      "cols-pde-sorted": -0.9095952435470361,
+      "cols-stencil3": 0.0001577581438115748,
+      "cols-stencil3-sorted": 0.08170072764413024
+    },
+    {
+      "role": "proj",
+      "rows-pde": -1.2697640918468995,
+      "rows-pde-sorted": -0.8506175946175282,
+      "rows-stencil3": 0.0005235457808083916,
+      "rows-stencil3-sorted": 0.10738348132252133,
+      "cols-pde": -1.249159499830171,
+      "cols-pde-sorted": -0.8004219445965579,
+      "cols-stencil3": 0.0004501817721930602,
+      "cols-stencil3-sorted": 0.12529822457631593
+    },
+    {
+      "role": "fc1",
+      "rows-pde": -1.2318409181710186,
+      "rows-pde-sorted": -0.3469854529096133,
+      "rows-stencil3": 0.0006429495847536732,
+      "rows-stencil3-sorted": 0.39399748928183076,
+      "cols-pde": -1.2880400703261528,
+      "cols-pde-sorted": -0.9078259769525213,
+      "cols-stencil3": 0.0001966252527580049,
+      "cols-stencil3-sorted": 0.08900673819092021
+    },
+    {
+      "role": "fc2",
+      "rows-pde": -1.2652624259112553,
+      "rows-pde-sorted": -0.9751292975877716,
+      "rows-stencil3": 0.00018303604791279222,
+      "rows-stencil3-sorted": 0.055070946449176345,
+      "cols-pde": -1.2458786127031882,
+      "cols-pde-sorted": -0.33618407183777593,
+      "cols-stencil3": 0.00013622636497976246,
+      "cols-stencil3-sorted": 0.4086968074130577
+    }
+  ],
+  "original": {
+    "n": 2000,
+    "agreement": 1.0,
+    "kl": 0.0,
+    "top1": 0.6234999895095825,
+    "top5": 0.8489999771118164
+  },
+  "closed_loop": [
+    {
+      "method": "direct",
+      "bpw": 2.9986772821994667,
+      "alpha": 0.5182403668656506,
+      "weight_mse": 7.880133487753124e-05,
+      "top1": 0.5414999723434448,
+      "agreement": 0.6924999952316284
+    },
+    {
+      "method": "pde-sorted",
+      "bpw": 2.998454182690162,
+      "alpha": 0.5754363406935938,
+      "weight_mse": 9.710529159627797e-05,
+      "top1": 0.512499988079071,
+      "agreement": 0.6399999856948853
+    },
+    {
+      "method": "stencil3-sorted",
+      "bpw": 2.997995915558512,
+      "alpha": 0.5182403668656506,
+      "weight_mse": 7.878925128053759e-05,
+      "top1": 0.5429999828338623,
+      "agreement": 0.6740000247955322
+    }
+  ]
+}

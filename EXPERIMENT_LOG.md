@@ -1,0 +1,16 @@
+# ASRN experiment log
+
+Every experiment run, with a link to its full console output in `logs/`.
+New runs are appended automatically by `./run_logged.sh <name> <command>`.
+Result summaries and interpretation live in `README.md`; result tables in `results/`.
+
+## Run index
+
+- 2026-12-07 — `exp1_synthetic` — python -m experiments.exp1_shared_basis — table: [results/exp1/results.md](results/exp1/results.md) (output not archived; re-runs in seconds)
+- 2026-12-07 — `exp1_vit` — python -m experiments.exp1_vit — table: [results/exp1_vit/results.md](results/exp1_vit/results.md) (output not archived) ⚠️ calibrated on Imagenette train (same classes as test): inflated
+- 2026-12-07 — `exp2_codebooks` — python -m experiments.exp2_codebooks — log: [logs/2026-12-07_exp2_codebooks.log](logs/2026-12-07_exp2_codebooks.log) ⚠️ same calibration caveat (minor for quantization)
+- 2026-12-07 — `exp3_adaptive` — python -m experiments.exp3_adaptive — log: [logs/2026-12-07_exp3_adaptive.log](logs/2026-12-07_exp3_adaptive.log) ⚠️ same calibration caveat
+- 2026-12-07 — `compare` — python -m experiments.compare — table: [results/compare/results.md](results/compare/results.md) ⚠️ same calibration caveat
+- 2026-12-07 — `benchmark` — python -m experiments.benchmark (1000-class, fair calibration) — log: [logs/2026-12-07_benchmark.log](logs/2026-12-07_benchmark.log)
+- 2026-12-07 — `step2_retrain` — python -m experiments.step2_retrain (5 methods, running) — log: [logs/2026-12-07_step2_retrain.log](logs/2026-12-07_step2_retrain.log)
+- 2026-12-07 19:46 — `flow_predictor` — python3 -m experiments.flow_predictor — exit 0 — log: [logs/2026-12-07_1946_flow_predictor.log](logs/2026-12-07_1946_flow_predictor.log)
