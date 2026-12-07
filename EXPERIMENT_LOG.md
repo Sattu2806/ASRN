@@ -14,3 +14,4 @@ Result summaries and interpretation live in `README.md`; result tables in `resul
 - 2026-12-07 — `benchmark` — python -m experiments.benchmark (1000-class, fair calibration) — log: [logs/2026-12-07_benchmark.log](logs/2026-12-07_benchmark.log)
 - 2026-12-07 — `step2_retrain` — python -m experiments.step2_retrain (5 methods, running) — log: [logs/2026-12-07_step2_retrain.log](logs/2026-12-07_step2_retrain.log)
 - 2026-12-07 19:46 — `flow_predictor` — python3 -m experiments.flow_predictor — exit 0 — log: [logs/2026-12-07_1946_flow_predictor.log](logs/2026-12-07_1946_flow_predictor.log)
+- 2026-12-07 19:46 — `lattice_vq` — ABORTED: coder ignored lattice parity structure, so D4/E8 rates were overstated — log: [logs/2026-12-07_1946_lattice_vq_ABORTED_biased_coder.log](logs/2026-12-07_1946_lattice_vq_ABORTED_biased_coder.log)

@@ -7,3 +7,4 @@ asrn-full-c8-b8      7.74 MB  weight err mean 1.24e-02 max 3.49e-02  V2 top1 0.6
 asrn-full-c4-b16     6.44 MB  weight err mean 1.62e-01 max 3.48e-01  V2 top1 0.4730 agree 0.5890 kl 0.816
 asrn-full-c16-b4     12.18 MB  weight err mean 1.19e-01 max 1.32e-01  V2 top1 0.5680 agree 0.7520 kl 0.343
 asrn-0.75-c16-b16    8.70 MB  weight err mean 5.60e-01 max 1.17e+00  V2 top1 0.1715 agree 0.1960 kl 3.095
+asrn-0.5-c16-b16     5.94 MB  weight err mean 7.32e-01 max 1.04e+00  V2 top1 0.0060 agree 0.0105 kl 6.323

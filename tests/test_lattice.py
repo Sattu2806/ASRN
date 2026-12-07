@@ -37,3 +37,28 @@ def test_quantize_roundtrip_fine_step():
     for lat in ("z1", "d4", "e8"):
         deq, coords, n = quantize(m, lat, step=1e-3)
         assert (deq - m).abs().max() < 1e-2 and n == 8
+
+
+def test_lattice_symbols_are_invertible_given_structure():
+    from lattice.entropy import lattice_symbols
+    from lattice.lattices import nearest_d, nearest_e8
+    x = torch.randn(64, 8) * 3
+    for lat, near, d in (("d4", nearest_d, 4), ("e8", nearest_e8, 8)):
+        pts = near(x.reshape(-1, d)).reshape(64, 8)
+        c = (pts * (2 if lat == "e8" else 1)).round().long()
+        sym, extra = lattice_symbols(c, lat, d)
+        blk = sym.reshape(64, 8 // d, d).clone()
+        if lat == "d4":  # rebuild last coordinate from its half and the known parity
+            par = blk[..., :-1].sum(-1) % 2
+            blk[..., -1] = blk[..., -1] * 2 + par
+            assert torch.equal(blk.reshape(64, 8), c)
+        else:
+            y = blk
+            par = (y[..., :-1].sum(-1) * 2 + extra * 8) // 2 % 2  # sum(c)=0 mod 4 -> parity of sum(y)
+            # check by direct reconstruction instead: recover y_last from both parities, pick valid
+            for cand in (0, 1):
+                yl = y[..., -1] * 2 + cand
+                full = torch.cat([y[..., :-1], yl[..., None]], -1) * 2 + extra[..., None]
+                ok = (full.sum(-1) % 4 == 0)
+                y_rec = torch.where(ok[..., None], full, torch.zeros_like(full)) if cand == 0 else torch.where(ok[..., None], full, y_rec)
+            assert torch.equal(y_rec.reshape(64, 8), c)
