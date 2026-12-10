@@ -18,3 +18,4 @@ wsic-2.25     2.261 bpw  1.921 MB  V2 top1 0.3630  dev agree 0.5550 dev KL 1.288
 ecgptq-2.75   2.754 bpw  2.249 MB  V2 top1 0.5180  dev agree 0.7660 dev KL 0.4674  (134s)
 wsic-2.75     2.766 bpw  2.256 MB  V2 top1 0.5470  dev agree 0.7695 dev KL 0.3690  (134s)
 wsic-2.5      2.513 bpw  2.089 MB  V2 top1 0.4950  dev agree 0.7030 dev KL 0.6514  (132s)
+wsic-2.0      2.009 bpw  1.754 MB  V2 top1 0.1230  dev agree 0.2355 dev KL 3.3895  (135s)
