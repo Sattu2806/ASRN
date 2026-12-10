@@ -275,6 +275,78 @@
         }
       },
       "secs": 134.73282146453857
+    },
+    {
+      "arm": "wsic-alloc-2.5",
+      "coded_bpw": 2.5116659867645725,
+      "size_mb": 1.874854,
+      "metrics": {
+        "imagenetv2": {
+          "n": 2000,
+          "agreement": 0.5830000042915344,
+          "kl": 0.8873582482337952,
+          "top1": 0.4684999883174896,
+          "top5": 0.7170000076293945
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.6880000233650208,
+          "kl": 0.6876593232154846
+        }
+      },
+      "secs": 134.1627459526062,
+      "rates": {
+        "patch_embed.proj": 2.25,
+        "blocks.0.attn.qkv": 2.25,
+        "blocks.1.attn.qkv": 2.25,
+        "blocks.2.attn.qkv": 2.3701871073593064,
+        "blocks.3.attn.qkv": 2.3383804029071857,
+        "blocks.4.attn.qkv": 2.508651712405143,
+        "blocks.5.attn.qkv": 2.529058329460176,
+        "blocks.6.attn.qkv": 2.680885588862499,
+        "blocks.7.attn.qkv": 2.621552474185547,
+        "blocks.8.attn.qkv": 2.4817822180085516,
+        "blocks.9.attn.qkv": 2.3720229200613008,
+        "blocks.10.attn.qkv": 2.3576943575637754,
+        "blocks.11.attn.qkv": 2.25,
+        "blocks.0.attn.proj": 3.526112775910471,
+        "blocks.1.attn.proj": 2.3129245616465894,
+        "blocks.2.attn.proj": 2.949916512257042,
+        "blocks.3.attn.proj": 3.1396695669816985,
+        "blocks.4.attn.proj": 3.2608987520564483,
+        "blocks.5.attn.proj": 2.973985059076325,
+        "blocks.6.attn.proj": 2.9713104906495453,
+        "blocks.7.attn.proj": 2.9220979360234347,
+        "blocks.8.attn.proj": 2.9398867248553344,
+        "blocks.9.attn.proj": 3.140816269597343,
+        "blocks.10.attn.proj": 3.1891809153655704,
+        "blocks.11.attn.proj": 2.8786998977531386,
+        "blocks.0.mlp.fc1": 2.25,
+        "blocks.1.mlp.fc1": 2.4299575849105826,
+        "blocks.2.mlp.fc1": 2.681220419617737,
+        "blocks.3.mlp.fc1": 2.606040266165049,
+        "blocks.4.mlp.fc1": 2.598346743827193,
+        "blocks.5.mlp.fc1": 2.6195635655348224,
+        "blocks.6.mlp.fc1": 2.801495193795651,
+        "blocks.7.mlp.fc1": 2.6006257926026493,
+        "blocks.8.mlp.fc1": 2.585135467960474,
+        "blocks.9.mlp.fc1": 2.446790121813755,
+        "blocks.10.mlp.fc1": 2.303746256048888,
+        "blocks.11.mlp.fc1": 2.25,
+        "blocks.0.mlp.fc2": 2.25,
+        "blocks.1.mlp.fc2": 2.25,
+        "blocks.2.mlp.fc2": 2.25,
+        "blocks.3.mlp.fc2": 2.25,
+        "blocks.4.mlp.fc2": 2.25,
+        "blocks.5.mlp.fc2": 2.25,
+        "blocks.6.mlp.fc2": 2.275643740379738,
+        "blocks.7.mlp.fc2": 2.25,
+        "blocks.8.mlp.fc2": 2.5093890186116625,
+        "blocks.9.mlp.fc2": 2.52292549570785,
+        "blocks.10.mlp.fc2": 2.3412637485047467,
+        "blocks.11.mlp.fc2": 2.3488201826512696,
+        "head": 3.667360156068756
+      }
     }
   ]
 }
