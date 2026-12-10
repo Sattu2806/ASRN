@@ -6,3 +6,9 @@ vq-pairs: fixed 3.064 b/w, entropy-coded 2.947 b/w, out-err 0.1603, top1 0.4645
 z1-aw  target 2.5 b/w: step 0.872  order0 2.500  left-ctx 2.509  up-ctx 2.498  out-err 0.2188  top1 0.2670 agree 0.3090
 d4-aw  target 2.5 b/w: step 0.784  order0 2.500  left-ctx 2.505  up-ctx 2.492  out-err 0.2257  top1 0.2430 agree 0.2800
 e8-aw  target 2.5 b/w: step 0.930  order0 2.499  left-ctx 2.507  up-ctx 2.497  out-err 0.2186  top1 0.2975 agree 0.3405
+e8     target 2.5 b/w: step 0.957  order0 2.499  left-ctx 2.506  up-ctx 2.504  out-err 0.2249  top1 0.2320 agree 0.2685
+z1-aw  target 3.0 b/w: step 0.607  order0 2.999  left-ctx 3.014  up-ctx 3.002  out-err 0.1529  top1 0.4990 agree 0.6110
+d4-aw  target 3.0 b/w: step 0.541  order0 2.999  left-ctx 3.010  up-ctx 2.994  out-err 0.1568  top1 0.4905 agree 0.6285
+e8-aw  target 3.0 b/w: step 0.634  order0 3.000  left-ctx 3.012  up-ctx 2.999  out-err 0.1495  top1 0.5120 agree 0.6315
+e8     target 3.0 b/w: step 0.655  order0 3.000  left-ctx 3.010  up-ctx 3.007  out-err 0.1534  top1 0.5095 agree 0.6395
+# finished: 2026-12-07 20:43 exit=0
