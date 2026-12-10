@@ -26,7 +26,7 @@ from training.evaluate import Evaluator
 
 
 def weight_of(mod):
-    return mod.weight.detach().reshape(mod.weight.shape[0], -1).clone()
+    return mod.weight.detach().reshape(mod.weight.shape[0], -1).cpu().clone()
 
 
 def set_weight(mod, w):
@@ -46,16 +46,18 @@ def grams(model, mods, x, bs=64):
             acc[name] = acc.get(name, 0) + a.T @ a
             cnt[name] = cnt.get(name, 0) + a.shape[0]
         hooks.append(m.register_forward_hook(hook))
+    dev = next(model.parameters()).device
     for i in range(0, len(x), bs):
-        model(x[i:i + bs])
+        model(x[i:i + bs].to(dev))
     for h in hooks:
         h.remove()
-    return {n: acc[n] / cnt[n] for n in mods}
+    return {n: (acc[n] / cnt[n]).cpu() for n in mods}
 
 
 @torch.no_grad()
 def kl_to(model, x, zt, bs=64):
-    z = torch.cat([model(x[i:i + bs]) for i in range(0, len(x), bs)])
+    dev = next(model.parameters()).device
+    z = torch.cat([model(x[i:i + bs].to(dev)) for i in range(0, len(x), bs)])
     return F.kl_div(F.log_softmax(z, 1), F.log_softmax(zt, 1), log_target=True, reduction="batchmean").item()
 
 
@@ -100,15 +102,18 @@ def main():
     ap.add_argument("--sens", type=int, default=128, help="images for per-layer KL sensitivity")
     ap.add_argument("--eval-limit", type=int, default=2000)
     ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1, help="DataLoader workers for evaluation")
+    ap.add_argument("--device", default="cpu", help="device for forward passes (eval, grams, sensitivity); quantizer math stays float64 on CPU")
     ap.add_argument("--rates", nargs="+", type=float, default=[2.5, 3.0, 3.5])
     ap.add_argument("--results", default="results/allocate")
     a = ap.parse_args()
     torch.set_num_threads(a.threads); torch.set_grad_enabled(False); torch.manual_seed(0)
     out = pathlib.Path(a.results); out.mkdir(parents=True, exist_ok=True)
 
-    model = timm.create_model(a.model, pretrained=True).eval()
+    torch.backends.cudnn.allow_tf32 = False; torch.backends.cuda.matmul.allow_tf32 = False  # full fp32 on GPU
+    model = timm.create_model(a.model, pretrained=True).eval().to(a.device)
     tf = timm.data.create_transform(**timm.data.resolve_data_config({}, model=model))
-    ev = Evaluator(model, tf, a.root, sets=("imagenetv2", "distill_val"), limit=a.eval_limit, workers=1)
+    ev = Evaluator(model, tf, a.root, sets=("imagenetv2", "distill_val"), limit=a.eval_limit, workers=a.workers)
     ds = D.distill(a.root, tf, limit=a.calib + a.sens)
     x_all = torch.stack([ds[i][0] for i in range(len(ds))])
     x_cal, x_sens = x_all[:a.calib], x_all[a.calib:]
@@ -120,7 +125,7 @@ def main():
     n_block = sum(sizes[k] for k in block_lin)
     t0 = time.time()
     g0 = grams(model, mods, x_cal)
-    zt = torch.cat([model(x_sens[i:i + 64]) for i in range(0, len(x_sens), 64)])
+    zt = torch.cat([model(x_sens[i:i + 64].to(a.device)) for i in range(0, len(x_sens), 64)])
     print(f"grams + sensitivity teacher: {time.time()-t0:.0f}s", flush=True)
 
     # 1. per-layer sensitivity curves

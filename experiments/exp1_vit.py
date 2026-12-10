@@ -38,11 +38,12 @@ def input_grams(model, mods: dict[str, torch.nn.Linear], x: torch.Tensor, bs: in
             acc[name] = acc.get(name, 0) + a.T @ a
             cnt[name] += a.shape[0]
         hooks.append(m.register_forward_hook(hook))
+    dev = next(model.parameters()).device
     for i in range(0, len(x), bs):
-        model(x[i:i + bs])
+        model(x[i:i + bs].to(dev))
     for h in hooks:
         h.remove()
-    return {n: (acc[n] / cnt[n]).float() for n in mods}
+    return {n: (acc[n] / cnt[n]).float().cpu() for n in mods}
 
 
 @torch.no_grad()

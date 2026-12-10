@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--calib", type=int, default=256)
     ap.add_argument("--eval-limit", type=int, default=2000)
     ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1, help="DataLoader workers for evaluation")
+    ap.add_argument("--device", default="cpu", help="device for forward passes (eval, grams); quantizer math stays float64 on CPU")
     ap.add_argument("--arms", nargs="+", default=[
         "rtn-g64-4", "gptq-g64-4", "rtn-g64-3", "gptq-g64-3", "rtn-g64-2", "gptq-g64-2",
         "ecrtn-3.25", "ecgptq-3.25", "wsic-3.25", "ecgptq-2.25", "wsic-2.25",
@@ -106,15 +108,16 @@ def main():
     a = ap.parse_args()
     torch.set_num_threads(a.threads); torch.set_grad_enabled(False); torch.manual_seed(0)
 
-    model = timm.create_model(a.model, pretrained=True).eval()
+    torch.backends.cudnn.allow_tf32 = False; torch.backends.cuda.matmul.allow_tf32 = False  # full fp32 on GPU
+    model = timm.create_model(a.model, pretrained=True).eval().to(a.device)
     tf = timm.data.create_transform(**timm.data.resolve_data_config({}, model=model))
-    ev = Evaluator(model, tf, a.root, sets=("imagenetv2", "distill_val"), limit=a.eval_limit, workers=1)
+    ev = Evaluator(model, tf, a.root, sets=("imagenetv2", "distill_val"), limit=a.eval_limit, workers=a.workers)
     groups = linear_groups(model)
     layers = {k: m for g in groups.values() for k, m in g}
     t0 = time.time()
     grams = calibration_grams(model, groups, tf, a.root, a.calib, 64)
     print(f"calibration grams ({a.calib} images): {time.time()-t0:.0f}s", flush=True)
-    orig = {k: m.weight.detach().clone() for k, m in layers.items()}
+    orig = {k: m.weight.detach().cpu().clone() for k, m in layers.items()}
     n_block = sum(w.numel() for w in orig.values())
     rest_bits = compress_rest(model, ["blocks"])
     print(f"block weights {n_block:,}; rest of model {rest_bits/8/1e6:.3f} MB (int8 embed/head, fp16 other)", flush=True)
