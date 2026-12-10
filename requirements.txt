@@ -6,3 +6,4 @@ timm
 pillow
 pytest
 pyarrow
+constriction  # real range coder for entropy-coded sizes
