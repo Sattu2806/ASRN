@@ -270,3 +270,42 @@ The council unanimously recommends three things:
 The council expects about a 20% gain over a strong baseline. The median estimated chance of reaching
 the owner's ≥30% target is 12%. Going past 30% likely needs a change to the function itself, such as a
 bigger model compressed harder or a depth-shared architecture trained on a GPU.
+
+## Strong baseline + WaterSIC-style quantizer (ViT-Tiny, no training)
+
+`experiments/strong_baseline.py` (log `logs/2026-12-10_1544_strong_baseline.log`, table `results/strong_baseline/results.md`).
+First step of the council plan (`docs/STRATEGY.md`): honest baselines and real coded bytes. All 48 block
+linears are compressed; the rest of the model is identical in every arm (patch-embed + head int8, rest fp16:
+0.421 MB). Entropy-coded sizes are real `constriction` range-coder bytes (tables and per-column fp16 steps
+counted, decode round-trip checked). Calibration: 256 distillation images. ImageNetV2 = first 2000 images.
+
+| method | 1.92 MB | 2.25 MB | 2.58 MB | 3.24 MB |
+|---|---|---|---|---|
+| RTN, fixed bits + group-64 scales | 0.004 | – | 0.378 | 0.591 |
+| GPTQ, fixed bits + group-64 scales | 0.018 | – | 0.464 | 0.613 |
+| RTN, entropy-coded | – | – | 0.562 | – |
+| GPTQ, entropy-coded (one step/matrix) | 0.283 | 0.518 | 0.585 | – |
+| **WaterSIC-style** (GPTQ, step_j ∝ U_jj, entropy-coded) | **0.363** | **0.547** | **0.589** | **0.616** |
+
+Size needed to match a baseline's held-out KL (log-KL interpolated along the WaterSIC curve):
+
+| baseline | its size | WaterSIC size at equal KL | smaller by |
+|---|---|---|---|
+| GPTQ 4-bit (KL 0.124) | 3.24 MB | 2.67 MB (3.39 bpw) | **18%** (20% of block weights) |
+| RTN 4-bit (KL 0.196) | 3.24 MB | 2.49 MB (3.12 bpw) | 23% |
+| GPTQ 3-bit (KL 0.711) | 2.58 MB | 2.07 MB (2.48 bpw) | 20% |
+
+Findings:
+1. **Entropy coding is the big lever.** At 2.58 MB, coded GPTQ gets 0.585 against 0.464 for fixed 3-bit GPTQ.
+   A uniform grid plus a range coder beats a fixed 8-level grid with group scales by a wide margin.
+2. **Per-column steps ∝ U_jj help on top**, most at low rate: at 1.92 MB 0.363 vs 0.283; at equal size, dev KL is
+   20–32% lower than coded GPTQ.
+3. **Against the strongest no-training baseline (GPTQ int4) the gain is ≈18–20% fewer bytes at equal quality.**
+   That is real, but short of the 30–50% target. Top-1 on 2000 images has ±0.02 noise, so the KL numbers are
+   the sharper comparison.
+4. Below ≈2.25 bpw everything collapses without training (WaterSIC at 2.0 bpw gives 0.123).
+5. The fixed 0.421 MB "rest of model" is now 16% of the 2.67 MB file, so compressing it is the next cheap win.
+
+Next levers (no training): cross-layer rate allocation by output-KL sensitivity (currently every matrix gets
+the same bpw), sequential (quantized-input) GPTQ statistics, coded embedding and head, column-bucket coding
+contexts. Then the same harness on ViT-S/B, then QAT.
