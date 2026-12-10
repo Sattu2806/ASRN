@@ -12,3 +12,4 @@
 asrn-0.5-c8-b8: 3.486 MB, after: V2 top1 0.0663 agree 0.0735 (69.2 min)
   step 50/374 loss 1.3318 (871s)
   step 100/374 loss 1.1936 (1714s)
+  step 150/374 loss 1.0458 (1888s)
