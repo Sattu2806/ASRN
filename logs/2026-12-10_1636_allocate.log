@@ -59,3 +59,4 @@ wsic-alloc-2.5         1.875 MB  V2 top1 0.4685  dev agree 0.6880  dev KL 0.6877
 wsic-alloc-seq-2.5     1.875 MB  V2 top1 0.4730  dev agree 0.6940  dev KL 0.6669  (211s)
 wsic-uniform-3.0       2.232 MB  V2 top1 0.5670  dev agree 0.8240  dev KL 0.2613  (138s)
 wsic-alloc-3.0         2.232 MB  V2 top1 0.5735  dev agree 0.8315  dev KL 0.2233  (139s)
+wsic-alloc-seq-3.0     2.232 MB  V2 top1 0.5780  dev agree 0.8325  dev KL 0.2379  (225s)
