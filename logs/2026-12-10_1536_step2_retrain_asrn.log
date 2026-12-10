@@ -1,3 +1,4 @@
 # command: python3 -m experiments.step2_retrain --variants asrn-0.5-c8-b8 asrn-0.75-c4-b8 asrn-0.5-c6-b8 --epochs 2 --lr 1e-4 --skip-before
 # started: 2026-12-10 15:36
 # commit: f24ee67
+  step 50/374 loss 2.6822 (170s)
