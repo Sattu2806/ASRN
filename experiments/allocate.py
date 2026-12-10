@@ -42,7 +42,7 @@ def grams(model, mods, x, bs=64):
             a = inp[0]
             if isinstance(mod, torch.nn.Conv2d):
                 a = F.unfold(a, mod.kernel_size, stride=mod.stride).transpose(1, 2)
-            a = a.reshape(-1, a.shape[-1]).double()
+            a = a.reshape(-1, a.shape[-1]).cpu().double()  # float64 on CPU (consumer GPUs: fp64 at 1/64 rate)
             acc[name] = acc.get(name, 0) + a.T @ a
             cnt[name] = cnt.get(name, 0) + a.shape[0]
         hooks.append(m.register_forward_hook(hook))

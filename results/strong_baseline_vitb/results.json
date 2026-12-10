@@ -1,0 +1,73 @@
+{
+  "config": {
+    "model": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+    "root": "data",
+    "calib": 256,
+    "eval_limit": 2000,
+    "threads": 4,
+    "workers": 2,
+    "device": "cuda",
+    "arms": [
+      "rtn-g64-4",
+      "gptq-g64-4",
+      "rtn-g64-3",
+      "gptq-g64-3",
+      "rtn-g64-2",
+      "gptq-g64-2",
+      "ecrtn-3.25",
+      "ecgptq-3.25",
+      "wsic-3.25",
+      "ecgptq-2.25",
+      "wsic-2.25",
+      "ecgptq-2.75",
+      "wsic-2.75",
+      "wsic-2.5",
+      "wsic-2.0",
+      "wsic-4.25"
+    ],
+    "results": "results/strong_baseline_vitb"
+  },
+  "n_block": 84934656,
+  "rows": [
+    {
+      "arm": "fp16",
+      "bpw": 16.0,
+      "size_mb": 171.541408,
+      "metrics": {
+        "imagenetv2": {
+          "n": 2000,
+          "agreement": 0.9934999942779541,
+          "kl": 0.00045815479825250804,
+          "top1": 0.7570000290870667,
+          "top5": 0.9300000071525574
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.9980000257492065,
+          "kl": 0.00023577164392918348
+        }
+      },
+      "secs": 246.27984404563904
+    },
+    {
+      "arm": "rtn-g64-4",
+      "bpw": 4.25,
+      "size_mb": 46.793632,
+      "metrics": {
+        "imagenetv2": {
+          "n": 2000,
+          "agreement": 0.9259999990463257,
+          "kl": 0.052926354110240936,
+          "top1": 0.7459999918937683,
+          "top5": 0.9235000014305115
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.9729999899864197,
+          "kl": 0.024833351373672485
+        }
+      },
+      "secs": 340.3334729671478
+    }
+  ]
+}

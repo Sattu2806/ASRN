@@ -1,0 +1,8 @@
+# command: python -m experiments.strong_baseline --model vit_base_patch16_224.augreg2_in21k_ft_in1k --threads 4 --workers 2 --device cuda --results results/strong_baseline_vitb
+# started: 2026-12-10 23:13
+# commit: 48ff0ca
+calibration grams (256 images): 102s
+block weights 84,934,656; rest of model 1.672 MB (int8 embed/head, fp16 other)
+fp16          16.000 bpw  171.541 MB  V2 top1 0.7570  dev agree 0.9980 dev KL 0.0002  (246s)
+rtn-g64-4     4.250 bpw  46.794 MB  V2 top1 0.7460  dev agree 0.9730 dev KL 0.0248  (340s)
+# finished: 2026-12-10 23:27 exit=127
