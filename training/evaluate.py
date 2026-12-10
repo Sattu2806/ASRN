@@ -19,8 +19,9 @@ EVAL_SETS = {"imagenetv2": D.imagenetv2, "distill_val": D.distill_val, "imagenet
 @torch.no_grad()
 def logits(model, ds, bs=64, workers=4):
     out, labels = [], []
+    dev = next(model.parameters()).device  # runs on whatever device the model is on (cpu / cuda)
     for x, y in D.loader(ds, bs, workers):
-        out.append(model(x).float()); labels.append(torch.as_tensor(y))
+        out.append(model(x.to(dev, non_blocking=True)).float().cpu()); labels.append(torch.as_tensor(y))
     return torch.cat(out), torch.cat(labels)
 
 

@@ -309,3 +309,33 @@ Findings:
 Next levers (no training): cross-layer rate allocation by output-KL sensitivity (currently every matrix gets
 the same bpw), sequential (quantized-input) GPTQ statistics, coded embedding and head, column-bucket coding
 contexts. Then the same harness on ViT-S/B, then QAT.
+
+## No-training levers: cross-layer KL allocation, coded embedding/head, sequential grams
+
+`experiments/allocate.py` (log `logs/2026-12-10_1636_allocate.log`, table `results/allocate/results.md`).
+**Every parameter is now counted.** The previous section left out the block biases and LayerNorms (0.06 MB, the
+same for every arm). Embedding and head are coded like every other layer; pos_embed is int8.
+Per-layer sensitivity: each of the 50 layers is quantized alone at 2.5 and 3.5 bpw, giving the output KL on
+128 distillation images. Model KL_l(r) = a_l·2^(−2r), fixed slope. (Fitting the slope from two noisy points starved
+layers into the <2 bpw cliff in a 16-image smoke test, so the slope is fixed.) Rates are clipped to [2.25, 6].
+
+| arm | size (MB) | V2 top-1 | dev KL |
+|---|---|---|---|
+| GPTQ int4 g64, emb/head int8 | 3.264 | 0.6045 | 0.138 |
+| GPTQ int4 g64, everything int4 | 3.102 | 0.6010 | 0.148 |
+| WaterSIC uniform 2.5 / 3.0 / 3.5 bpw | 1.876 / 2.232 / 2.591 | 0.460 / 0.567 / 0.589 | 0.744 / 0.261 / 0.117 |
+| + KL allocation | 1.875 / 2.232 / 2.590 | 0.469 / 0.574 / **0.605** | 0.688 / 0.223 / **0.101** |
+| + KL allocation + sequential grams | 1.875 / 2.232 / 2.590 | 0.473 / 0.578 / 0.604 | 0.667 / 0.238 / 0.098 |
+
+Size at the KL of the best GPTQ int4 (log-KL interpolated, 3.0–3.5 bpw):
+
+| method | size at KL 0.148 | vs GPTQ int4 (3.10 MB) |
+|---|---|---|
+| WaterSIC uniform | 2.49 MB | −20% |
+| + KL allocation | **2.42 MB** | **−22%** (−25% vs GPTQ with int8 emb/head) |
+| + allocation + sequential | 2.43 MB | −22% |
+
+At 2.59 MB the allocated quantizer beats GPTQ int4 on top-1 (0.605 vs 0.601) and KL (0.101 vs 0.148) while being
+16.5% smaller. KL allocation is worth 8–15% lower KL at equal size. Sequential grams help at 2.5 bpw but not
+consistently above it. **Status: about 22–25% fewer bytes than GPTQ int4 at equal quality, with no training.**
+The 30% target needs the next stage: rate-aware QAT and distillation on top (GPU).

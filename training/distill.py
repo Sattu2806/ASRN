@@ -32,6 +32,7 @@ def distill(student, teacher, cfg, root="data", epochs=2, lr=1e-4, bs=64, worker
     history = []
     for _ in range(epochs):
         for x, _ in dl:
+            x = x.to(next(student.parameters()).device, non_blocking=True)
             with torch.no_grad():
                 zt = teacher(x)
             with torch.enable_grad():

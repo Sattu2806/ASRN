@@ -102,6 +102,7 @@ def main():
     p.add_argument("--sizes-only", action="store_true", help="print variant sizes and exit")
     p.add_argument("--skip-before", action="store_true", help="skip the before-training evaluation")
     p.add_argument("--results", default="results/step2_retrain")
+    p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = p.parse_args()
     torch.manual_seed(0)
     torch.set_grad_enabled(False)
@@ -129,6 +130,7 @@ def main():
         g = linear_groups(student)
         holders = build(student, v, g, g_cal)
         mb = size_mb(student, holders, g)
+        student.to(a.device); teacher.to(a.device)
         before = None if a.skip_before else ev(student)
         if before:
             print(f"{v}: {mb:.3f} MB, before: V2 top1 {before['imagenetv2']['top1']:.4f}", flush=True)
@@ -138,6 +140,7 @@ def main():
                        log=lambda s: print(s, flush=True))
         after = ev(student)
         torch.save(student.state_dict(), ckpt / f"{v}.pt")
+        teacher.cpu()
         row = {"variant": v, "size_mb": mb, "before": before, "after": after, "history": hist,
                "recipe": {"epochs": a.epochs, "lr": a.lr, "bs": a.bs, "train_limit": a.train_limit},
                "minutes": (time.time() - t0) / 60}

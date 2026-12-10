@@ -18,3 +18,4 @@ Result summaries and interpretation live in `README.md`; result tables in `resul
 - 2026-12-07 19:44 — `sanity_asrn` — python3 -m experiments.sanity_asrn — exit 0 — log: [logs/2026-12-07_1944_sanity_asrn.log](logs/2026-12-07_1944_sanity_asrn.log)
 - 2026-12-07 20:03 — `lattice_vq` — python3 -m experiments.lattice_vq — exit 0 — log: [logs/2026-12-07_2003_lattice_vq.log](logs/2026-12-07_2003_lattice_vq.log)
 - 2026-12-10 15:44 — `strong_baseline` — python3 -m experiments.strong_baseline — exit 0 — log: [logs/2026-12-10_1544_strong_baseline.log](logs/2026-12-10_1544_strong_baseline.log)
+- 2026-12-10 16:36 — `allocate` — python3 -m experiments.allocate — exit 0 — log: [logs/2026-12-10_1636_allocate.log](logs/2026-12-10_1636_allocate.log)
