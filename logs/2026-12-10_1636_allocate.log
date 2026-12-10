@@ -57,3 +57,4 @@ gptq4 (all int4)       3.102 MB  V2 top1 0.6010  dev agree 0.8630  dev KL 0.1479
 wsic-uniform-2.5       1.876 MB  V2 top1 0.4595  dev agree 0.6595  dev KL 0.7438  (135s)
 wsic-alloc-2.5         1.875 MB  V2 top1 0.4685  dev agree 0.6880  dev KL 0.6877  (134s)
 wsic-alloc-seq-2.5     1.875 MB  V2 top1 0.4730  dev agree 0.6940  dev KL 0.6669  (211s)
+wsic-uniform-3.0       2.232 MB  V2 top1 0.5670  dev agree 0.8240  dev KL 0.2613  (138s)
