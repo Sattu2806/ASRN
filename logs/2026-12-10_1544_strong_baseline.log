@@ -1,3 +1,5 @@
 # command: python3 -m experiments.strong_baseline
 # started: 2026-12-10 15:44
 # commit: cad4e94
+calibration grams (256 images): 19s
+block weights 5,308,416; rest of model 0.421 MB (int8 embed/head, fp16 other)
