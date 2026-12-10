@@ -3,3 +3,4 @@
 # commit: f24ee67
   step 50/374 loss 2.6822 (170s)
   step 100/374 loss 2.1159 (336s)
+  step 150/374 loss 1.8691 (596s)
