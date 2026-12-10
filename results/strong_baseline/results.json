@@ -1,0 +1,51 @@
+{
+  "config": {
+    "model": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "root": "data",
+    "calib": 256,
+    "eval_limit": 2000,
+    "threads": 2,
+    "arms": [
+      "rtn-g64-4",
+      "gptq-g64-4",
+      "rtn-g64-3",
+      "gptq-g64-3",
+      "rtn-g64-2",
+      "gptq-g64-2",
+      "ecrtn-3.25",
+      "ecgptq-3.25",
+      "wsic-3.25",
+      "ecgptq-2.25",
+      "wsic-2.25",
+      "ecgptq-2.75",
+      "wsic-2.75",
+      "wsic-2.5",
+      "wsic-2.0",
+      "wsic-4.25"
+    ],
+    "results": "results/strong_baseline"
+  },
+  "n_block": 5308416,
+  "rows": [
+    {
+      "arm": "fp16",
+      "bpw": 16.0,
+      "size_mb": 11.037856,
+      "metrics": {
+        "imagenetv2": {
+          "n": 2000,
+          "agreement": 0.9940000176429749,
+          "kl": 0.00016037838940974325,
+          "top1": 0.6234999895095825,
+          "top5": 0.8475000262260437
+        },
+        "distill_val": {
+          "n": 2000,
+          "agreement": 0.9944999814033508,
+          "kl": 0.00011258061567787081
+        }
+      },
+      "secs": 193.7133345603943
+    }
+  ]
+}
