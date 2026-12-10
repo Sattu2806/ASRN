@@ -2,3 +2,54 @@
 # started: 2026-12-10 16:36
 # commit: a2d72d4
 grams + sensitivity teacher: 20s
+sens patch_embed.proj     KL@2.5 0.00103  KL@3.5 0.00014
+sens blocks.0.attn.qkv    KL@2.5 0.00281  KL@3.5 0.00056
+sens blocks.1.attn.qkv    KL@2.5 0.00161  KL@3.5 0.00027
+sens blocks.2.attn.qkv    KL@2.5 0.00573  KL@3.5 0.00138
+sens blocks.3.attn.qkv    KL@2.5 0.00592  KL@3.5 0.00123
+sens blocks.4.attn.qkv    KL@2.5 0.00659  KL@3.5 0.00177
+sens blocks.5.attn.qkv    KL@2.5 0.00767  KL@3.5 0.00161
+sens blocks.6.attn.qkv    KL@2.5 0.01116  KL@3.5 0.00168
+sens blocks.7.attn.qkv    KL@2.5 0.00818  KL@3.5 0.00195
+sens blocks.8.attn.qkv    KL@2.5 0.00644  KL@3.5 0.00168
+sens blocks.9.attn.qkv    KL@2.5 0.00515  KL@3.5 0.00155
+sens blocks.10.attn.qkv   KL@2.5 0.00568  KL@3.5 0.00135
+sens blocks.11.attn.qkv   KL@2.5 0.00470  KL@3.5 0.00098
+sens blocks.0.attn.proj   KL@2.5 0.01825  KL@3.5 0.00119
+sens blocks.1.attn.proj   KL@2.5 0.00155  KL@3.5 0.00049
+sens blocks.2.attn.proj   KL@2.5 0.00390  KL@3.5 0.00113
+sens blocks.3.attn.proj   KL@2.5 0.00627  KL@3.5 0.00119
+sens blocks.4.attn.proj   KL@2.5 0.00676  KL@3.5 0.00154
+sens blocks.5.attn.proj   KL@2.5 0.00447  KL@3.5 0.00105
+sens blocks.6.attn.proj   KL@2.5 0.00452  KL@3.5 0.00103
+sens blocks.7.attn.proj   KL@2.5 0.00416  KL@3.5 0.00098
+sens blocks.8.attn.proj   KL@2.5 0.00445  KL@3.5 0.00096
+sens blocks.9.attn.proj   KL@2.5 0.00537  KL@3.5 0.00139
+sens blocks.10.attn.proj  KL@2.5 0.00556  KL@3.5 0.00154
+sens blocks.11.attn.proj  KL@2.5 0.00409  KL@3.5 0.00088
+sens blocks.0.mlp.fc1     KL@2.5 0.00665  KL@3.5 0.00145
+sens blocks.1.mlp.fc1     KL@2.5 0.00749  KL@3.5 0.00222
+sens blocks.2.mlp.fc1     KL@2.5 0.01110  KL@3.5 0.00301
+sens blocks.3.mlp.fc1     KL@2.5 0.00907  KL@3.5 0.00299
+sens blocks.4.mlp.fc1     KL@2.5 0.00980  KL@3.5 0.00271
+sens blocks.5.mlp.fc1     KL@2.5 0.00884  KL@3.5 0.00318
+sens blocks.6.mlp.fc1     KL@2.5 0.01572  KL@3.5 0.00296
+sens blocks.7.mlp.fc1     KL@2.5 0.01212  KL@3.5 0.00220
+sens blocks.8.mlp.fc1     KL@2.5 0.00935  KL@3.5 0.00274
+sens blocks.9.mlp.fc1     KL@2.5 0.00824  KL@3.5 0.00211
+sens blocks.10.mlp.fc1    KL@2.5 0.00604  KL@3.5 0.00194
+sens blocks.11.mlp.fc1    KL@2.5 0.00472  KL@3.5 0.00094
+sens blocks.0.mlp.fc2     KL@2.5 0.00620  KL@3.5 0.00126
+sens blocks.1.mlp.fc2     KL@2.5 0.00479  KL@3.5 0.00099
+sens blocks.2.mlp.fc2     KL@2.5 0.00367  KL@3.5 0.00113
+sens blocks.3.mlp.fc2     KL@2.5 0.00444  KL@3.5 0.00088
+sens blocks.4.mlp.fc2     KL@2.5 0.00464  KL@3.5 0.00133
+sens blocks.5.mlp.fc2     KL@2.5 0.00466  KL@3.5 0.00171
+sens blocks.6.mlp.fc2     KL@2.5 0.00639  KL@3.5 0.00170
+sens blocks.7.mlp.fc2     KL@2.5 0.00693  KL@3.5 0.00141
+sens blocks.8.mlp.fc2     KL@2.5 0.01215  KL@3.5 0.00171
+sens blocks.9.mlp.fc2     KL@2.5 0.00834  KL@3.5 0.00258
+sens blocks.10.mlp.fc2    KL@2.5 0.00727  KL@3.5 0.00179
+sens blocks.11.mlp.fc2    KL@2.5 0.00740  KL@3.5 0.00180
+sens head                 KL@2.5 0.05409  KL@3.5 0.01612
+gptq4 (emb/head int8)  3.264 MB  V2 top1 0.6045  dev agree 0.8685  dev KL 0.1379  (100s)
