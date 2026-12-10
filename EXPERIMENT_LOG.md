@@ -12,7 +12,8 @@ Result summaries and interpretation live in `README.md`; result tables in `resul
 - 2026-12-07 — `exp3_adaptive` — python -m experiments.exp3_adaptive — log: [logs/2026-12-07_exp3_adaptive.log](logs/2026-12-07_exp3_adaptive.log) ⚠️ same calibration caveat
 - 2026-12-07 — `compare` — python -m experiments.compare — table: [results/compare/results.md](results/compare/results.md) ⚠️ same calibration caveat
 - 2026-12-07 — `benchmark` — python -m experiments.benchmark (1000-class, fair calibration) — log: [logs/2026-12-07_benchmark.log](logs/2026-12-07_benchmark.log)
-- 2026-12-07 — `step2_retrain` — python -m experiments.step2_retrain (5 methods, running) — log: [logs/2026-12-07_step2_retrain.log](logs/2026-12-07_step2_retrain.log)
+- 2026-12-07 — `step2_retrain` — python -m experiments.step2_retrain (int4, int3 done; ASRN runs killed at 2 h limit, relaunched below) — log: [logs/2026-12-07_step2_retrain.log](logs/2026-12-07_step2_retrain.log)
 - 2026-12-07 19:46 — `flow_predictor` — python3 -m experiments.flow_predictor — exit 0 — log: [logs/2026-12-07_1946_flow_predictor.log](logs/2026-12-07_1946_flow_predictor.log)
 - 2026-12-07 19:46 — `lattice_vq` — ABORTED: coder ignored lattice parity structure, so D4/E8 rates were overstated — log: [logs/2026-12-07_1946_lattice_vq_ABORTED_biased_coder.log](logs/2026-12-07_1946_lattice_vq_ABORTED_biased_coder.log)
 - 2026-12-07 19:44 — `sanity_asrn` — python3 -m experiments.sanity_asrn — exit 0 — log: [logs/2026-12-07_1944_sanity_asrn.log](logs/2026-12-07_1944_sanity_asrn.log)
+- 2026-12-07 20:03 — `lattice_vq` — python3 -m experiments.lattice_vq — exit 0 — log: [logs/2026-12-07_2003_lattice_vq.log](logs/2026-12-07_2003_lattice_vq.log)

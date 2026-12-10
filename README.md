@@ -237,3 +237,36 @@ factorisation is much more fragile than it looked, and further behind int4.
 
 Targets for Step 2 (retraining): at ~3.6 MB, beat **retrained** int4. At ~2.9 MB, beat retrained
 int3 and the vector codebook.
+
+## Parallel tracks (2026-12-07) — results
+
+All console output is in `logs/`, with an index in `EXPERIMENT_LOG.md`.
+
+- **ASRN collapse investigation** (`results/sanity_asrn`). This is not a bug: the full-rank shared
+  basis reproduces the original exactly. The damage comes from rank reduction (75% → 0.17 top-1,
+  50% → 0.006). Separately, 4-bit *coefficients* (0.47) are worse than 4-bit weights (0.585).
+- **Flow / PDE weight predictor** (`results/flow_predictor`). Advection-diffusion row prediction is
+  worse than no prediction (−1.25 dB). A learned stencil gives ≈0 dB, or ≤0.4 dB after reordering
+  rows, which costs more to store than it saves. Closed-loop coding at 3 bits per weight ties direct
+  entropy-coded quantization (0.543 vs 0.541). Weight matrices have no spatial locality.
+- **Lattice VQ** (`results/lattice_vq`). E8 is about 1–3 points better than the integer grid at an
+  equal entropy-coded rate (3.0 b/w: 0.512 vs 0.499; 2.5 b/w: 0.298 vs 0.267). This is close to the
+  theoretical cap. Neighbour-context coding gives ≈0 gain. An earlier run was aborted because its
+  coder ignored the D4/E8 parity structure; its log is kept, marked ABORTED.
+- **Strong new baseline found in passing:** entropy-coded uniform scalar quantization at 3 bits per
+  weight reaches ≈0.54 (2k subset) with no training. That is far above fixed-rate int3 (0.178) and
+  the pairwise codebook (0.46).
+- **Retraining contest** (`results/step2_retrain`): int4 0.584 → **0.592**, int3 0.178 → **0.440**.
+  The ASRN runs were cut off by a time limit and have been relaunched.
+
+## Strategy council (10 expert agents, 2 rounds) — see [docs/STRATEGY.md](docs/STRATEGY.md)
+
+The council unanimously recommends three things:
+- **Retire low-rank shared bases.**
+- **Build a properly strong baseline first.** That means GPTQ, with and without entropy coding, plus
+  a fixed LSQ-QAT recipe, and 6–8-bit non-block params in every arm.
+- **Pursue sensitivity-allocated, entropy-coded quantization with rate-penalised training.**
+
+The council expects about a 20% gain over a strong baseline. The median estimated chance of reaching
+the owner's ≥30% target is 12%. Going past 30% likely needs a change to the function itself, such as a
+bigger model compressed harder or a depth-shared architecture trained on a GPU.
