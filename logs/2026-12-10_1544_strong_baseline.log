@@ -9,3 +9,4 @@ gptq-g64-4    4.250 bpw  3.241 MB  V2 top1 0.6125  dev agree 0.8895 dev KL 0.124
 rtn-g64-3     3.250 bpw  2.578 MB  V2 top1 0.3775  dev agree 0.5800 dev KL 1.2653  (116s)
 gptq-g64-3    3.250 bpw  2.578 MB  V2 top1 0.4640  dev agree 0.6910 dev KL 0.7106  (119s)
 rtn-g64-2     2.250 bpw  1.914 MB  V2 top1 0.0040  dev agree 0.0140 dev KL 7.4613  (115s)
+gptq-g64-2    2.250 bpw  1.914 MB  V2 top1 0.0175  dev agree 0.0355 dev KL 5.6048  (109s)
