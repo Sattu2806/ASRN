@@ -27,7 +27,10 @@ def logits(model, ds, bs=64, workers=4):
 
 class Evaluator:
     def __init__(self, teacher, transform, root="data", sets=tuple(EVAL_SETS), limit=None,
-                 cache_dir="data/cache", bs=64, workers=4, tag="teacher"):
+                 cache_dir="data/cache", bs=64, workers=4, tag=None):
+        if tag is None:  # cache key must identify the teacher model (ViT-Tiny keeps its historical name)
+            arch = getattr(teacher, "default_cfg", {}).get("architecture", "")
+            tag = "teacher" if arch in ("", "vit_tiny_patch16_224") else f"teacher-{arch}"
         self.sets = {s: EVAL_SETS[s](root, transform, limit) for s in sets}
         self.bs, self.workers = bs, workers
         self.teacher = {}
