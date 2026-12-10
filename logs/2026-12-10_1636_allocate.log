@@ -54,3 +54,4 @@ sens blocks.11.mlp.fc2    KL@2.5 0.00740  KL@3.5 0.00180
 sens head                 KL@2.5 0.05409  KL@3.5 0.01612
 gptq4 (emb/head int8)  3.264 MB  V2 top1 0.6045  dev agree 0.8685  dev KL 0.1379  (100s)
 gptq4 (all int4)       3.102 MB  V2 top1 0.6010  dev agree 0.8630  dev KL 0.1479  (107s)
+wsic-uniform-2.5       1.876 MB  V2 top1 0.4595  dev agree 0.6595  dev KL 0.7438  (135s)
