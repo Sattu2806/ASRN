@@ -1,0 +1,4 @@
+# command: python -m experiments.step2_retrain --variants asrn-0.5-c8-b8 asrn-0.75-c4-b8 asrn-0.5-c6-b8 --epochs 2 --lr 1e-4 --skip-before --device cuda --workers 6
+# started: 2026-12-10 23:13
+# commit: 48ff0ca
+# finished: 2026-12-10 23:27 exit=127

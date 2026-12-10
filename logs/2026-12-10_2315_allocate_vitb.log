@@ -1,0 +1,4 @@
+# command: python -m experiments.allocate --model vit_base_patch16_224.augreg2_in21k_ft_in1k --threads 4 --workers 2 --device cuda --results results/allocate_vitb
+# started: 2026-12-10 23:15
+# commit: 48ff0ca
+# finished: 2026-12-10 23:27 exit=1
