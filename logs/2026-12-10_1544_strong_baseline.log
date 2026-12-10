@@ -5,3 +5,4 @@ calibration grams (256 images): 19s
 block weights 5,308,416; rest of model 0.421 MB (int8 embed/head, fp16 other)
 fp16          16.000 bpw  11.038 MB  V2 top1 0.6235  dev agree 0.9945 dev KL 0.0001  (194s)
 rtn-g64-4     4.250 bpw  3.241 MB  V2 top1 0.5905  dev agree 0.8480 dev KL 0.1956  (111s)
+gptq-g64-4    4.250 bpw  3.241 MB  V2 top1 0.6125  dev agree 0.8895 dev KL 0.1241  (117s)
