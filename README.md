@@ -339,3 +339,89 @@ At 2.59 MB the allocated quantizer beats GPTQ int4 on top-1 (0.605 vs 0.601) and
 16.5% smaller. KL allocation is worth 8–15% lower KL at equal size. Sequential grams help at 2.5 bpw but not
 consistently above it. **Status: about 22–25% fewer bytes than GPTQ int4 at equal quality, with no training.**
 The 30% target needs the next stage: rate-aware QAT and distillation on top (GPU).
+
+## A. ASRN retraining on GPU — completed (2026-12-11)
+
+`experiments/step2_retrain.py --variants asrn-0.5-c8-b8 asrn-0.75-c4-b8 asrn-0.5-c6-b8 --epochs 2 --lr 1e-4 --skip-before --device cuda`
+(log `logs/2026-12-11_2042_step2_retrain_asrn_gpu.log`, table `results/step2_retrain/results.md`). Same recipe as the
+int4/int3 rows: 2 epochs of quantization-aware distillation on the 12k unlabeled images. Run on an RTX 5070 Laptop GPU:
+5.3 min per variant, where the cloud CPU had hit its 2 h limit. No device bug: every QAT parameter lives in a
+registered submodule, so `.to(cuda)` moves it, and `training/qat.py` needed no change.
+
+| variant | size (MB) | V2 top-1 after (10k) | V2 top-5 | agrees with original (V2) | held-out agree | Imagenette |
+|---|---|---|---|---|---|---|
+| int4 (retrained) | 3.64 | **0.592** | 0.822 | 78.8% | 88.7% | 0.753 |
+| asrn-0.5-c8-b8 | 3.49 | 0.067 | 0.204 | 7.3% | 58.5% | 0.096 |
+| asrn-0.75-c4-b8 | 3.32 | 0.217 | 0.508 | 25.7% | 72.6% | 0.355 |
+| int3 (retrained) | 2.97 | **0.440** | 0.710 | 54.1% | 79.3% | 0.605 |
+| asrn-0.5-c6-b8 | 2.96 | 0.065 | 0.199 | 7.2% | 58.3% | 0.087 |
+
+Findings:
+1. **ASRN fails even with retraining.** The best variant (0.217 at 3.32 MB) is half of retrained int3, which is
+   smaller (2.97 MB, 0.440), and a third of int4. The 50%-rank variants do not recover at all (≈0.07).
+2. **Retraining makes ASRN specialise.** On held-out images of the 100 retraining classes, ASRN agrees with the original
+   58–73% of the time; on all 1000 ImageNetV2 classes, only 7–26%. The rank-reduced basis is re-learned for the 100
+   classes it sees and the other 900 are forgotten. int4 shows the same effect only mildly (88.7% vs 78.8%).
+3. Conclusion: the low-rank shared basis is retired, as the strategy council recommended. Its accuracy is now measured
+   with training, not just predicted.
+
+## B. Does the no-training gain grow with model size? ViT-Tiny → ViT-S → ViT-B (2026-12-11)
+
+The same two harnesses on `vit_small_patch16_224.augreg_in21k_ft_in1k` (22.1M params) and
+`vit_base_patch16_224.augreg2_in21k_ft_in1k` (86.6M params). Logs: `logs/2026-12-11_*_{strong_baseline,allocate}_vit{s,b}.log`;
+tables: `results/{strong_baseline,allocate}_vit{s,b}/results.md`; equal-KL analysis: `experiments/equal_kl.py`
+(log `logs/2026-12-11_2326_equal_kl.log`; it reproduces the ViT-Tiny numbers above exactly).
+Forward passes (evaluation, Grams, sensitivity) ran on the GPU in full fp32 (TF32 off). The quantizer math stayed
+float64 on the CPU, and the Grams are accumulated in float64 on the CPU. The ViT-S baselines reproduce bit-for-bit
+from an earlier CPU-gram run. ViT-S per-layer sensitivities (`sensitivity.json`) were reused from the first, interrupted
+run of the same code (all 50 layers were complete). Same evaluation sets as ViT-Tiny: ImageNetV2 first 2000 (±0.02)
+and held-out distill_val.
+
+**Main result: size at GPTQ int4's dev KL** (everything counted, `allocate`; log-KL interpolated between rates):
+
+| model | fp16 V2 top-1 | GPTQ int4 (all int4) | WaterSIC uniform | + KL allocation | + allocation + sequential grams |
+|---|---|---|---|---|---|
+| ViT-Tiny | 0.624 | 3.10 MB, top-1 0.601, KL 0.148 | 2.49 MB, −19.9% | 2.42 MB, **−22.1%** | 2.43 MB, −21.8% |
+| ViT-S | 0.711 | 11.84 MB, top-1 0.692, KL 0.040 | 10.25 MB, −13.5%* | 9.33 MB, **−21.2%** | 9.32 MB, −21.3% |
+| ViT-B | 0.757 | 46.24 MB, top-1 0.750, KL 0.016 | 38.79 MB, −16.1%* | 34.95 MB, **−24.4%** | 34.49 MB, −25.4% |
+
+\* extrapolated: uniform WaterSIC at 3.5 bpw is still above the baseline KL.
+Against GPTQ with int8 embedding/head the savings are −25.0% / −21.6% / −24.0% (allocation).
+
+Block linears only (`strong_baseline`, embed/head int8 in every arm; WaterSIC vs GPTQ int4 g64 at equal KL):
+ViT-Tiny **−17.6%** (2.67 vs 3.24 MB), ViT-S **−16.7%** (10.09 vs 12.12 MB), ViT-B **−20.4%** (37.24 vs 46.79 MB).
+
+ViT-B, selected arms (full tables in `results/`):
+
+| arm | size (MB) | V2 top-1 | dev KL |
+|---|---|---|---|
+| fp16 | 171.54 | 0.757 | 0.0002 |
+| GPTQ int4 g64 (all int4) | 46.24 | 0.750 | 0.0163 |
+| GPTQ int3 g64 (blocks) | 36.18 | 0.736 | 0.0453 |
+| entropy-coded GPTQ 3.25 bpw (blocks) | 36.18 | 0.755 | 0.0133 |
+| WaterSIC 3.25 bpw (blocks) | 36.22 | 0.754 | 0.0102 |
+| WaterSIC + allocation 3.5 bpw | 38.21 | 0.754 | 0.0116 |
+| WaterSIC + allocation + seq 3.0 bpw | 32.80 | 0.755 | 0.0191 |
+| WaterSIC + allocation 2.5 bpw | 27.39 | 0.750 | 0.0341 |
+| WaterSIC 2.0 bpw (blocks) | 22.92 | 0.724 | 0.0939 |
+
+Findings:
+1. **The gain does not grow much with model size.** At equal KL the saving against GPTQ int4 is 22% (Tiny), 21% (S)
+   and 24–25% (B). B is a few points better, but the trend is not monotonic and stays well short of 30%. The
+   block-only comparison shows the same pattern: 18% / 17% / 20%.
+2. **Bigger models are much more robust to quantization.** GPTQ int4's KL falls from 0.148 (Tiny) to 0.040 (S) and
+   0.016 (B), which makes "equal KL" a harder target. That is why the KL-based saving stays flat even though ViT-B
+   looks spectacular on top-1. At 27.4 MB (−41%) the allocated quantizer ties GPTQ int4's top-1 (0.750), but with
+   twice its KL. Top-1 alone (±0.02) would overstate the gain, so the KL number is the honest one.
+3. **KL allocation matters more on larger models.** Uniform → allocated gains: Tiny 20 → 22%, S 14 → 21%, B 16 → 24%.
+   With embedding and head coded at the same low rate, uniform WaterSIC is worse than the block-only arms (e.g.
+   ViT-B 3.5 bpw: KL 0.017 at 38.2 MB vs 0.010 at 36.2 MB). Allocation gives those layers the bits they need.
+4. Sequential (quantized-input) Grams change the result by ≤1 point. That is within noise, as on ViT-Tiny.
+5. Failures on the way (all logged in `EXPERIMENT_LOG.md`): the first ViT-B `allocate` run stalled because it
+   accumulated Grams in float64 on the GPU (consumer GPUs run fp64 at 1/64 speed) and was killed. Running all five jobs
+   at once also exhausted the 32 GB of RAM, mostly through Windows DataLoader worker processes. Both problems were fixed
+   and every run was redone from scratch.
+
+**Status:** no-training, entropy-coded, KL-allocated quantization gives a stable ≈21–25% saving over GPTQ int4 at
+equal quality, across a 15× range of model size. Reaching 30% needs training (rate-aware QAT of the quantized model,
+not the low-rank basis; see A), which is now practical on this GPU.

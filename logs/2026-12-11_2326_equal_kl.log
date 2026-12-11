@@ -1,0 +1,46 @@
+# command: python -m experiments.equal_kl results/allocate results/allocate_vits results/allocate_vitb results/strong_baseline results/strong_baseline_vits results/strong_baseline_vitb
+# started: 2026-12-11 23:26
+# commit: 5def5ca
+
+## results/allocate
+baseline gptq4 (emb/head int8): 3.264 MB, dev KL 0.1379, V2 top-1 0.6045
+  wsic-uniform     size at equal KL 2.518 MB  -> 22.9% smaller
+  wsic-alloc       size at equal KL 2.449 MB  -> 25.0% smaller
+  wsic-alloc-seq   size at equal KL 2.453 MB  -> 24.8% smaller
+baseline gptq4 (all int4): 3.102 MB, dev KL 0.1479, V2 top-1 0.6010
+  wsic-uniform     size at equal KL 2.486 MB  -> 19.9% smaller
+  wsic-alloc       size at equal KL 2.417 MB  -> 22.1% smaller
+  wsic-alloc-seq   size at equal KL 2.425 MB  -> 21.8% smaller
+
+## results/allocate_vits
+baseline gptq4 (emb/head int8): 12.163 MB, dev KL 0.0349, V2 top-1 0.6955
+  wsic-uniform     size at equal KL 10.461 MB  -> 14.0% smaller  (extrap)
+  wsic-alloc       size at equal KL 9.541 MB  -> 21.6% smaller
+  wsic-alloc-seq   size at equal KL 9.540 MB  -> 21.6% smaller
+baseline gptq4 (all int4): 11.842 MB, dev KL 0.0395, V2 top-1 0.6920
+  wsic-uniform     size at equal KL 10.248 MB  -> 13.5% smaller  (extrap)
+  wsic-alloc       size at equal KL 9.329 MB  -> 21.2% smaller
+  wsic-alloc-seq   size at equal KL 9.316 MB  -> 21.3% smaller
+
+## results/allocate_vitb
+baseline gptq4 (emb/head int8): 46.882 MB, dev KL 0.0152, V2 top-1 0.7495
+  wsic-uniform     size at equal KL 39.497 MB  -> 15.8% smaller  (extrap)
+  wsic-alloc       size at equal KL 35.647 MB  -> 24.0% smaller
+  wsic-alloc-seq   size at equal KL 35.271 MB  -> 24.8% smaller
+baseline gptq4 (all int4): 46.242 MB, dev KL 0.0163, V2 top-1 0.7500
+  wsic-uniform     size at equal KL 38.794 MB  -> 16.1% smaller  (extrap)
+  wsic-alloc       size at equal KL 34.952 MB  -> 24.4% smaller
+  wsic-alloc-seq   size at equal KL 34.489 MB  -> 25.4% smaller
+
+## results/strong_baseline
+baseline gptq-g64-4: 3.241 MB, dev KL 0.1241
+  wsic             size at equal KL 2.672 MB  -> 17.6% smaller
+
+## results/strong_baseline_vits
+baseline gptq-g64-4: 12.118 MB, dev KL 0.0361
+  wsic             size at equal KL 10.092 MB  -> 16.7% smaller
+
+## results/strong_baseline_vitb
+baseline gptq-g64-4: 46.794 MB, dev KL 0.0089
+  wsic             size at equal KL 37.240 MB  -> 20.4% smaller
+# finished: 2026-12-11 23:26 exit=0

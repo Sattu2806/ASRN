@@ -26,3 +26,56 @@ sens blocks.7.attn.proj   KL@2.5 0.00050  KL@3.5 0.00020
 sens blocks.8.attn.proj   KL@2.5 0.00126  KL@3.5 0.00021
 sens blocks.9.attn.proj   KL@2.5 0.00130  KL@3.5 0.00033
 sens blocks.10.attn.proj  KL@2.5 0.00178  KL@3.5 0.00034
+sens blocks.11.attn.proj  KL@2.5 0.00128  KL@3.5 0.00024
+sens blocks.0.mlp.fc1     KL@2.5 0.00013  KL@3.5 0.00004
+sens blocks.1.mlp.fc1     KL@2.5 0.00020  KL@3.5 0.00005
+sens blocks.2.mlp.fc1     KL@2.5 0.00068  KL@3.5 0.00010
+sens blocks.3.mlp.fc1     KL@2.5 0.00040  KL@3.5 0.00012
+sens blocks.4.mlp.fc1     KL@2.5 0.00042  KL@3.5 0.00017
+sens blocks.5.mlp.fc1     KL@2.5 0.00040  KL@3.5 0.00008
+sens blocks.6.mlp.fc1     KL@2.5 0.00070  KL@3.5 0.00011
+sens blocks.7.mlp.fc1     KL@2.5 0.00074  KL@3.5 0.00016
+sens blocks.8.mlp.fc1     KL@2.5 0.00117  KL@3.5 0.00036
+sens blocks.9.mlp.fc1     KL@2.5 0.00128  KL@3.5 0.00037
+sens blocks.10.mlp.fc1    KL@2.5 0.00216  KL@3.5 0.00063
+sens blocks.11.mlp.fc1    KL@2.5 0.00062  KL@3.5 0.00013
+sens blocks.0.mlp.fc2     KL@2.5 0.00030  KL@3.5 0.00007
+sens blocks.1.mlp.fc2     KL@2.5 0.00024  KL@3.5 0.00008
+sens blocks.2.mlp.fc2     KL@2.5 0.00028  KL@3.5 0.00007
+sens blocks.3.mlp.fc2     KL@2.5 0.00021  KL@3.5 0.00006
+sens blocks.4.mlp.fc2     KL@2.5 0.00021  KL@3.5 0.00005
+sens blocks.5.mlp.fc2     KL@2.5 0.00033  KL@3.5 0.00008
+sens blocks.6.mlp.fc2     KL@2.5 0.00081  KL@3.5 0.00012
+sens blocks.7.mlp.fc2     KL@2.5 0.00074  KL@3.5 0.00027
+sens blocks.8.mlp.fc2     KL@2.5 0.00113  KL@3.5 0.00058
+sens blocks.9.mlp.fc2     KL@2.5 0.00252  KL@3.5 0.00059
+sens blocks.10.mlp.fc2    KL@2.5 0.00248  KL@3.5 0.00056
+sens blocks.11.mlp.fc2    KL@2.5 0.00044  KL@3.5 0.00010
+sens head                 KL@2.5 0.02114  KL@3.5 0.00409
+gptq4 (emb/head int8)  46.882 MB  V2 top1 0.7495  dev agree 0.9800  dev KL 0.0152  (52s)
+gptq4 (all int4)       46.242 MB  V2 top1 0.7500  dev agree 0.9780  dev KL 0.0163  (56s)
+wsic-uniform-2.5       27.392 MB  V2 top1 0.7400  dev agree 0.9565  dev KL 0.0612  (353s)
+wsic-alloc-2.5         27.391 MB  V2 top1 0.7500  dev agree 0.9675  dev KL 0.0341  (353s)
+wsic-alloc-seq-2.5     27.391 MB  V2 top1 0.7475  dev agree 0.9685  dev KL 0.0336  (449s)
+wsic-uniform-3.0       32.798 MB  V2 top1 0.7460  dev agree 0.9650  dev KL 0.0301  (360s)
+wsic-alloc-3.0         32.798 MB  V2 top1 0.7515  dev agree 0.9775  dev KL 0.0204  (361s)
+wsic-alloc-seq-3.0     32.798 MB  V2 top1 0.7550  dev agree 0.9795  dev KL 0.0191  (479s)
+wsic-uniform-3.5       38.211 MB  V2 top1 0.7565  dev agree 0.9765  dev KL 0.0173  (395s)
+wsic-alloc-3.5         38.208 MB  V2 top1 0.7540  dev agree 0.9855  dev KL 0.0116  (264s)
+wsic-alloc-seq-3.5     38.207 MB  V2 top1 0.7555  dev agree 0.9845  dev KL 0.0116  (315s)
+`vit_base_patch16_224.augreg2_in21k_ft_in1k`, no training. EVERY parameter counted. Coded = all 48 block linears + patch-embed + head (86,292,480 weights); pos_embed int8; norms/biases/cls fp16. V2 = ImageNetV2 first 2000; dev = held-out distill_val.
+
+| arm | coded bpw | size (MB) | V2 top-1 | dev agree | dev KL |
+|---|---|---|---|---|---|
+| gptq4 (emb/head int8) | 4.309 | 46.882 | 0.7495 ± 0.019 | 98.0% | 0.0152 |
+| gptq4 (all int4) | 4.250 | 46.242 | 0.7500 ± 0.019 | 97.8% | 0.0163 |
+| wsic-uniform-2.5 | 2.502 | 27.392 | 0.7400 ± 0.019 | 95.6% | 0.0612 |
+| wsic-alloc-2.5 | 2.502 | 27.391 | 0.7500 ± 0.019 | 96.7% | 0.0341 |
+| wsic-alloc-seq-2.5 | 2.502 | 27.391 | 0.7475 ± 0.019 | 96.9% | 0.0336 |
+| wsic-uniform-3.0 | 3.004 | 32.798 | 0.7460 ± 0.019 | 96.5% | 0.0301 |
+| wsic-alloc-3.0 | 3.004 | 32.798 | 0.7515 ± 0.019 | 97.8% | 0.0204 |
+| wsic-alloc-seq-3.0 | 3.004 | 32.798 | 0.7550 ± 0.019 | 97.9% | 0.0191 |
+| wsic-uniform-3.5 | 3.505 | 38.211 | 0.7565 ± 0.019 | 97.6% | 0.0173 |
+| wsic-alloc-3.5 | 3.505 | 38.208 | 0.7540 ± 0.019 | 98.5% | 0.0116 |
+| wsic-alloc-seq-3.5 | 3.505 | 38.207 | 0.7555 ± 0.019 | 98.4% | 0.0116 |
+# finished: 2026-12-11 22:23 exit=0
