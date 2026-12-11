@@ -34,7 +34,7 @@ def input_grams(model, mods: dict[str, torch.nn.Linear], x: torch.Tensor, bs: in
     acc, cnt, hooks = {}, collections.Counter(), []
     for name, m in mods.items():
         def hook(_m, inp, _out, name=name):
-            a = inp[0].reshape(-1, inp[0].shape[-1]).double()
+            a = inp[0].reshape(-1, inp[0].shape[-1]).cpu().double()  # float64 on CPU (consumer GPUs: fp64 at 1/64 rate)
             acc[name] = acc.get(name, 0) + a.T @ a
             cnt[name] += a.shape[0]
         hooks.append(m.register_forward_hook(hook))
