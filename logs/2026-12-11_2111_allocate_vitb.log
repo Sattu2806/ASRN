@@ -1,0 +1,28 @@
+# command: python -m experiments.allocate --model vit_base_patch16_224.augreg2_in21k_ft_in1k --threads 6 --workers 1 --device cuda --results results/allocate_vitb
+# started: 2026-12-11 21:11
+# commit: 8bba57e
+grams + sensitivity teacher: 132s
+sens patch_embed.proj     KL@2.5 0.00028  KL@3.5 0.00004
+sens blocks.0.attn.qkv    KL@2.5 0.00003  KL@3.5 0.00001
+sens blocks.1.attn.qkv    KL@2.5 0.00005  KL@3.5 0.00001
+sens blocks.2.attn.qkv    KL@2.5 0.00030  KL@3.5 0.00006
+sens blocks.3.attn.qkv    KL@2.5 0.00052  KL@3.5 0.00010
+sens blocks.4.attn.qkv    KL@2.5 0.00052  KL@3.5 0.00014
+sens blocks.5.attn.qkv    KL@2.5 0.00036  KL@3.5 0.00013
+sens blocks.6.attn.qkv    KL@2.5 0.00046  KL@3.5 0.00017
+sens blocks.7.attn.qkv    KL@2.5 0.00084  KL@3.5 0.00025
+sens blocks.8.attn.qkv    KL@2.5 0.00107  KL@3.5 0.00020
+sens blocks.9.attn.qkv    KL@2.5 0.00125  KL@3.5 0.00032
+sens blocks.10.attn.qkv   KL@2.5 0.00134  KL@3.5 0.00038
+sens blocks.11.attn.qkv   KL@2.5 0.00119  KL@3.5 0.00025
+sens blocks.0.attn.proj   KL@2.5 0.00018  KL@3.5 0.00004
+sens blocks.1.attn.proj   KL@2.5 0.00020  KL@3.5 0.00004
+sens blocks.2.attn.proj   KL@2.5 0.00026  KL@3.5 0.00009
+sens blocks.3.attn.proj   KL@2.5 0.00036  KL@3.5 0.00009
+sens blocks.4.attn.proj   KL@2.5 0.00026  KL@3.5 0.00006
+sens blocks.5.attn.proj   KL@2.5 0.00023  KL@3.5 0.00007
+sens blocks.6.attn.proj   KL@2.5 0.00057  KL@3.5 0.00009
+sens blocks.7.attn.proj   KL@2.5 0.00050  KL@3.5 0.00020
+sens blocks.8.attn.proj   KL@2.5 0.00126  KL@3.5 0.00021
+sens blocks.9.attn.proj   KL@2.5 0.00130  KL@3.5 0.00033
+sens blocks.10.attn.proj  KL@2.5 0.00178  KL@3.5 0.00034

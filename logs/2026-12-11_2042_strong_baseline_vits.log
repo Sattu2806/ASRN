@@ -1,0 +1,44 @@
+# command: python -m experiments.strong_baseline --model vit_small_patch16_224.augreg_in21k_ft_in1k --threads 6 --workers 1 --device cuda --results results/strong_baseline_vits
+# started: 2026-12-11 20:42
+# commit: 8bba57e
+calibration grams (256 images): 32s
+block weights 21,233,664; rest of model 0.838 MB (int8 embed/head, fp16 other)
+fp16          16.000 bpw  43.305 MB  V2 top1 0.7105  dev agree 0.9985 dev KL 0.0001  (36s)
+rtn-g64-4     4.250 bpw  12.118 MB  V2 top1 0.6860  dev agree 0.9235 dev KL 0.0686  (43s)
+gptq-g64-4    4.250 bpw  12.118 MB  V2 top1 0.7030  dev agree 0.9480 dev KL 0.0361  (38s)
+rtn-g64-3     3.250 bpw  9.464 MB  V2 top1 0.5895  dev agree 0.7780 dev KL 0.4823  (43s)
+gptq-g64-3    3.250 bpw  9.464 MB  V2 top1 0.6530  dev agree 0.8735 dev KL 0.1794  (44s)
+rtn-g64-2     2.250 bpw  6.810 MB  V2 top1 0.0145  dev agree 0.0350 dev KL 5.9728  (36s)
+gptq-g64-2    2.250 bpw  6.810 MB  V2 top1 0.1810  dev agree 0.3280 dev KL 3.0196  (38s)
+ecrtn-3.25    3.252 bpw  9.469 MB  V2 top1 0.6800  dev agree 0.9105 dev KL 0.1044  (44s)
+ecgptq-3.25   3.252 bpw  9.469 MB  V2 top1 0.6960  dev agree 0.9260 dev KL 0.0549  (169s)
+wsic-3.25     3.255 bpw  9.477 MB  V2 top1 0.6910  dev agree 0.9355 dev KL 0.0509  (164s)
+ecgptq-2.25   2.251 bpw  6.812 MB  V2 top1 0.5860  dev agree 0.7980 dev KL 0.3952  (161s)
+wsic-2.25     2.252 bpw  6.816 MB  V2 top1 0.6035  dev agree 0.8150 dev KL 0.3403  (166s)
+ecgptq-2.75   2.751 bpw  8.140 MB  V2 top1 0.6765  dev agree 0.8845 dev KL 0.1263  (136s)
+wsic-2.75     2.753 bpw  8.145 MB  V2 top1 0.6730  dev agree 0.9005 dev KL 0.1166  (155s)
+wsic-2.5      2.503 bpw  7.480 MB  V2 top1 0.6500  dev agree 0.8625 dev KL 0.1939  (152s)
+wsic-2.0      2.002 bpw  6.151 MB  V2 top1 0.4925  dev agree 0.7040 dev KL 0.8117  (153s)
+wsic-4.25     4.260 bpw  12.144 MB  V2 top1 0.7030  dev agree 0.9705 dev KL 0.0115  (101s)
+`vit_small_patch16_224.augreg_in21k_ft_in1k`, no training. Block linears: 21,233,664 weights; rest of model 0.838 MB in every arm. V2 = ImageNetV2 first 2000 images (± 95% interval); dev = held-out distill_val (agreement / KL vs the original model).
+
+| arm | bpw | size (MB) | V2 top-1 | dev agree | dev KL |
+|---|---|---|---|---|---|
+| fp16 | 16.000 | 43.305 | 0.7105 ± 0.020 | 99.8% | 0.0001 |
+| rtn-g64-4 | 4.250 | 12.118 | 0.6860 ± 0.020 | 92.4% | 0.0686 |
+| gptq-g64-4 | 4.250 | 12.118 | 0.7030 ± 0.020 | 94.8% | 0.0361 |
+| rtn-g64-3 | 3.250 | 9.464 | 0.5895 ± 0.022 | 77.8% | 0.4823 |
+| gptq-g64-3 | 3.250 | 9.464 | 0.6530 ± 0.021 | 87.3% | 0.1794 |
+| rtn-g64-2 | 2.250 | 6.810 | 0.0145 ± 0.005 | 3.5% | 5.9728 |
+| gptq-g64-2 | 2.250 | 6.810 | 0.1810 ± 0.017 | 32.8% | 3.0196 |
+| ecrtn-3.25 | 3.252 | 9.469 | 0.6800 ± 0.020 | 91.0% | 0.1044 |
+| ecgptq-3.25 | 3.252 | 9.469 | 0.6960 ± 0.020 | 92.6% | 0.0549 |
+| wsic-3.25 | 3.255 | 9.477 | 0.6910 ± 0.020 | 93.6% | 0.0509 |
+| ecgptq-2.25 | 2.251 | 6.812 | 0.5860 ± 0.022 | 79.8% | 0.3952 |
+| wsic-2.25 | 2.252 | 6.816 | 0.6035 ± 0.021 | 81.5% | 0.3403 |
+| ecgptq-2.75 | 2.751 | 8.140 | 0.6765 ± 0.021 | 88.5% | 0.1263 |
+| wsic-2.75 | 2.753 | 8.145 | 0.6730 ± 0.021 | 90.0% | 0.1166 |
+| wsic-2.5 | 2.503 | 7.480 | 0.6500 ± 0.021 | 86.3% | 0.1939 |
+| wsic-2.0 | 2.002 | 6.151 | 0.4925 ± 0.022 | 70.4% | 0.8117 |
+| wsic-4.25 | 4.260 | 12.144 | 0.7030 ± 0.020 | 97.0% | 0.0115 |
+# finished: 2026-12-11 21:11 exit=0
