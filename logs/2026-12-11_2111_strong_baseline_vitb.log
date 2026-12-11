@@ -6,3 +6,39 @@ block weights 84,934,656; rest of model 1.672 MB (int8 embed/head, fp16 other)
 fp16          16.000 bpw  171.541 MB  V2 top1 0.7570  dev agree 0.9980 dev KL 0.0002  (45s)
 rtn-g64-4     4.250 bpw  46.794 MB  V2 top1 0.7460  dev agree 0.9730 dev KL 0.0248  (48s)
 gptq-g64-4    4.250 bpw  46.794 MB  V2 top1 0.7505  dev agree 0.9855 dev KL 0.0089  (65s)
+rtn-g64-3     3.250 bpw  36.177 MB  V2 top1 0.6980  dev agree 0.9165 dev KL 0.1800  (46s)
+gptq-g64-3    3.250 bpw  36.177 MB  V2 top1 0.7355  dev agree 0.9690 dev KL 0.0453  (60s)
+rtn-g64-2     2.250 bpw  25.560 MB  V2 top1 0.0620  dev agree 0.0955 dev KL 4.4567  (43s)
+gptq-g64-2    2.250 bpw  25.560 MB  V2 top1 0.5450  dev agree 0.8110 dev KL 0.5079  (60s)
+ecrtn-3.25    3.251 bpw  36.183 MB  V2 top1 0.7470  dev agree 0.9630 dev KL 0.0329  (72s)
+ecgptq-3.25   3.251 bpw  36.184 MB  V2 top1 0.7545  dev agree 0.9810 dev KL 0.0133  (324s)
+wsic-3.25     3.254 bpw  36.223 MB  V2 top1 0.7535  dev agree 0.9855 dev KL 0.0102  (350s)
+ecgptq-2.25   2.250 bpw  25.561 MB  V2 top1 0.7280  dev agree 0.9430 dev KL 0.0677  (290s)
+wsic-2.25     2.252 bpw  25.582 MB  V2 top1 0.7325  dev agree 0.9580 dev KL 0.0524  (368s)
+ecgptq-2.75   2.750 bpw  30.872 MB  V2 top1 0.7450  dev agree 0.9720 dev KL 0.0298  (312s)
+wsic-2.75     2.753 bpw  30.901 MB  V2 top1 0.7515  dev agree 0.9715 dev KL 0.0217  (356s)
+wsic-2.5      2.502 bpw  28.239 MB  V2 top1 0.7455  dev agree 0.9650 dev KL 0.0324  (369s)
+wsic-2.0      2.002 bpw  22.923 MB  V2 top1 0.7235  dev agree 0.9400 dev KL 0.0939  (389s)
+wsic-4.25     4.259 bpw  46.888 MB  V2 top1 0.7535  dev agree 0.9935 dev KL 0.0024  (396s)
+`vit_base_patch16_224.augreg2_in21k_ft_in1k`, no training. Block linears: 84,934,656 weights; rest of model 1.672 MB in every arm. V2 = ImageNetV2 first 2000 images (± 95% interval); dev = held-out distill_val (agreement / KL vs the original model).
+
+| arm | bpw | size (MB) | V2 top-1 | dev agree | dev KL |
+|---|---|---|---|---|---|
+| fp16 | 16.000 | 171.541 | 0.7570 ± 0.019 | 99.8% | 0.0002 |
+| rtn-g64-4 | 4.250 | 46.794 | 0.7460 ± 0.019 | 97.3% | 0.0248 |
+| gptq-g64-4 | 4.250 | 46.794 | 0.7505 ± 0.019 | 98.5% | 0.0089 |
+| rtn-g64-3 | 3.250 | 36.177 | 0.6980 ± 0.020 | 91.6% | 0.1800 |
+| gptq-g64-3 | 3.250 | 36.177 | 0.7355 ± 0.019 | 96.9% | 0.0453 |
+| rtn-g64-2 | 2.250 | 25.560 | 0.0620 ± 0.011 | 9.5% | 4.4567 |
+| gptq-g64-2 | 2.250 | 25.560 | 0.5450 ± 0.022 | 81.1% | 0.5079 |
+| ecrtn-3.25 | 3.251 | 36.183 | 0.7470 ± 0.019 | 96.3% | 0.0329 |
+| ecgptq-3.25 | 3.251 | 36.184 | 0.7545 ± 0.019 | 98.1% | 0.0133 |
+| wsic-3.25 | 3.254 | 36.223 | 0.7535 ± 0.019 | 98.5% | 0.0102 |
+| ecgptq-2.25 | 2.250 | 25.561 | 0.7280 ± 0.020 | 94.3% | 0.0677 |
+| wsic-2.25 | 2.252 | 25.582 | 0.7325 ± 0.019 | 95.8% | 0.0524 |
+| ecgptq-2.75 | 2.750 | 30.872 | 0.7450 ± 0.019 | 97.2% | 0.0298 |
+| wsic-2.75 | 2.753 | 30.901 | 0.7515 ± 0.019 | 97.1% | 0.0217 |
+| wsic-2.5 | 2.502 | 28.239 | 0.7455 ± 0.019 | 96.5% | 0.0324 |
+| wsic-2.0 | 2.002 | 22.923 | 0.7235 ± 0.020 | 94.0% | 0.0939 |
+| wsic-4.25 | 4.259 | 46.888 | 0.7535 ± 0.019 | 99.3% | 0.0024 |
+# finished: 2026-12-11 22:13 exit=0

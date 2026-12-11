@@ -27,8 +27,15 @@ def main():
     for d in a.dirs:
         rows = json.loads((pathlib.Path(d) / "results.json").read_text())["rows"]
         kl = lambda r: r["metrics"]["distill_val"]["kl"]
-        base = {r["arm"]: r for r in rows if r["arm"].startswith("gptq4")}
+        base = {r["arm"]: r for r in rows if r["arm"].startswith("gptq4") or r["arm"] == "gptq-g64-4"}
         print(f"\n## {d}")
+        if "gptq-g64-4" in base:  # strong_baseline table: block linears only, curve = wsic-R arms
+            b = base["gptq-g64-4"]
+            pts = [(r["size_mb"], kl(r)) for r in rows if r["arm"].startswith("wsic-")]
+            s, ex = size_at_kl(pts, kl(b))
+            print(f"baseline gptq-g64-4: {b['size_mb']:.3f} MB, dev KL {kl(b):.4f}\n  wsic             size at equal KL "
+                  f"{s:.3f} MB  -> {100 * (1 - s / b['size_mb']):.1f}% smaller" + ("  (extrap)" if ex else ""))
+            continue
         for bname, b in base.items():
             print(f"baseline {bname}: {b['size_mb']:.3f} MB, dev KL {kl(b):.4f}, V2 top-1 {b['metrics']['imagenetv2']['top1']:.4f}")
             for curve in ("wsic-uniform", "wsic-alloc", "wsic-alloc-seq"):
